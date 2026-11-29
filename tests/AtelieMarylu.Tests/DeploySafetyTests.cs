@@ -14,6 +14,15 @@ public class DeploySafetyTests
         Assert.Contains("Store__ContactEmail: ${LOJA_EMAIL:?", compose);
     }
 
+    // Sem o token, a loja cairia no pagamento simulado e não subiria (AML-0050): o compose barra antes da troca
+    [Fact]
+    public void Compose_refuses_to_deploy_without_the_pagbank_token()
+    {
+        var compose = File.ReadAllText(RepositoryPaths.FromRoot("docker-compose.prod.yml"));
+
+        Assert.Contains("PagBank__Token: ${PAGBANK_TOKEN:?", compose);
+    }
+
     // O deploy/publicar.sh só troca a loja depois de "Configuração OK.". Sem o set -e, um --check-config com erro
     // seguiria direto para o up -d; com a ordem invertida, a conferência chegaria tarde demais
     [Fact]

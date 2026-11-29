@@ -1,13 +1,14 @@
 namespace AtelieMarylu.Infrastructure.Integrations;
 
 // Configurações do PagBank (seção "PagBank"). Em desenvolvimento ficam no user-secrets;
-// em produção, no .env (PAGBANK_*). Sem token e endereço público, a loja usa o gateway simulado.
+// em produção, no .env (PAGBANK_*). Sem token e endereço público, a loja usa o gateway simulado, que só vale em
+// Development: fora dele, a loja não sobe (AML-0050), porque aceitaria pedidos que nunca poderiam ser pagos.
 public class PagBankOptions
 {
     public const string SectionName = "PagBank";
 
-    // Token da conta. Sandbox: portaldev.pagbank.com.br, aba "Tokens".
-    // Produção: pagbank.com.br → Vendas → Integrações → "Gerar Token" (só depois da homologação).
+    // Token da conta. Como gerar: https://developer.pagbank.com.br/docs/token-de-autenticacao
+    // (o caminho de produção que vale hoje está no .env.producao.example: o menu do PagBank muda, e a documentação demora).
     public string Token { get; set; } = "";
 
     // true = ambiente de testes (sandbox.api.pagseguro.com). Só vira false em produção, depois da homologação.
