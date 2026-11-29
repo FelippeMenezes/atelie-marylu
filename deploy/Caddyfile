@@ -5,11 +5,49 @@
 # endereços que só redirecionam para o principal, ex.: o domínio sem "www" ou um endereço antigo.
 # Cada um ganha o próprio certificado, então todos precisam apontar para o IP do servidor.
 
+{
+	# Log padrão do Caddy (vai para o "docker logs"): é nele que caem os erros, como o 502 enquanto a
+	# aplicação reinicia num deploy. Ele grava a requisição inteira, e a query string pode levar o token do
+	# "esqueci minha senha" (vale 2 horas). Mesmo filtro dos registros de acesso, abaixo (AML-0047).
+	log default {
+		format filter {
+			request>headers delete
+			request>uri regexp [?#].*$ ""
+			wrap json
+		}
+	}
+}
+
 {$DOMINIO} {$DOMINIOS_EXTRAS} {
 	encode zstd gzip
 
 	# Não anuncia qual servidor está rodando
 	header -Server
+
+	# Registros de acesso (Marco Civil da Internet, art. 15): data, hora, IP e porta, método, endereço da
+	# página e resultado, guardados por 6 meses, como diz a Política de Privacidade (mude as duas juntas;
+	# o AccessLogTests confere). Minimização (LGPD, art. 6º, III):
+	# - sem cabeçalhos (cookies, User-Agent) e sem os dados de TLS;
+	# - sem a query string, porque ela pode levar o token do "esqueci minha senha" ou da troca de e-mail.
+	# Retenção: o arquivo gira todo dia (roll_interval), e cada parte é apagada 183 dias depois. Sem o giro
+	# diário, um arquivo que leva meses para encher guardaria acessos por mais de 6 meses. O roll_size
+	# também gira no meio do dia num pico de acessos, e o roll_keep alto (400 partes compactadas) evita
+	# que esses giros extras apaguem, por quantidade, acessos com menos de 6 meses.
+	log {
+		output file /var/log/caddy/access.log {
+			roll_interval 24h
+			roll_size 20MiB
+			roll_keep 400
+			roll_keep_for 4392h
+		}
+		format filter {
+			request>headers delete
+			request>tls delete
+			resp_headers delete
+			request>uri regexp [?#].*$ ""
+			wrap json
+		}
+	}
 
 	# Endereços extras vão para o principal com redirecionamento permanente (bom para o Google:
 	# a loja fica com um único endereço oficial)

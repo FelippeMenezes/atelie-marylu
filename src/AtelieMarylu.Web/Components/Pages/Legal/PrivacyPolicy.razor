@@ -14,45 +14,65 @@
 {
     <article class="panel-box" style="max-width: 820px">
         <h1>Política de privacidad</h1>
-        <p class="small text-secondary">Traducción de cortesía. En caso de duda, prevalece la versión en portugués.</p>
+        <p class="small text-secondary">Traducción de cortesía. En caso de duda, prevalece la versión en portugués. Última actualización: 29/11/2026.</p>
 
         <h2 class="h5">Quién es el responsable</h2>
         <p>
             @controller.
             @if (!string.IsNullOrEmpty(store.ContactEmail)) { <text>Contacto para asuntos de privacidad: <a href="mailto:@store.ContactEmail">@store.ContactEmail</a>.</text> }
         </p>
+        <p>Como agente de tratamiento de pequeño porte, la tienda no está obligada a nombrar un encargado de datos (Resolución CD/ANPD n.º 2/2022, art. 11). El contacto de privacidad indicado arriba es el canal para cualquier asunto sobre tus datos personales.</p>
 
         <h2 class="h5">Qué datos recopilamos y por qué</h2>
         <ul>
-            <li><strong>Registro</strong> (nombre, correo electrónico, teléfono, contraseña): para que accedas a tu cuenta y sigas tus pedidos. La contraseña se guarda de forma irreversible (hash); ni siquiera la tienda puede leerla.</li>
-            <li><strong>Inicio de sesión con Google</strong> (opcional): recibimos de Google solo tu nombre, correo electrónico y un código que identifica la cuenta. Nunca recibimos tu contraseña. Puedes desconectarla en Mi cuenta → Cuenta de Google.</li>
-            <li><strong>Dirección de entrega</strong>: para calcular el envío y enviar el pedido.</li>
-            <li><strong>Datos del pedido y del pago</strong>: para cumplir el contrato de compra y las obligaciones fiscales. Los datos de la tarjeta se introducen en el entorno del proveedor de pago y no pasan por la tienda.</li>
-            <li id="pagbank"><strong>Pago</strong> (PagBank): el pago se realiza en la página segura de PagBank (PagSeguro Internet Instituição de Pagamento S.A., Brasil). Allí introduces tu nombre, CPF, correo y, si pagas con tarjeta, los datos de la tarjeta. Esos datos van directamente a PagBank y la tienda no los recibe ni los guarda. La tienda envía a PagBank solo el código del pedido y el importe, y recibe de vuelta solo el resultado del pago (pagado, rechazado, devuelto). PagBank es una institución de pago regulada por el Banco Central de Brasil y también trata estos datos por cuenta propia, para prevenir fraudes y cumplir sus obligaciones legales, según su propia política de privacidad. Base legal: ejecución del contrato (LGPD, art. 7, V).</li>
-            <li><strong>Registros de acceso</strong> (fecha, hora e IP): exigidos por el Marco Civil de Internet de Brasil y usados para seguridad (por ejemplo, bloquear intentos de intrusión).</li>
-            <li id="turnstile"><strong>Protección contra robots</strong> (Cloudflare Turnstile): solo en las páginas de inicio de sesión y registro, Cloudflare, Inc. (EE. UU.) analiza señales técnicas de tu navegador, como la dirección IP, el tipo de navegador (User-Agent) y características de la conexión, para distinguir personas de robots. Estos datos se usan solo para bloquear robots, no para publicidad ni para crear un perfil sobre ti. Base legal: interés legítimo de la tienda en proteger las cuentas y el inventario (LGPD, art. 7, IX). Más detalles en el <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">anexo de privacidad de Turnstile</a>.</li>
-            <li id="resend"><strong>Correos de la cuenta y de cancelación</strong> (Resend): para avisarte que tu cuenta fue creada, crear una nueva contraseña cuando olvidas la actual, confirmar el cambio de correo y confirmar que recibimos tu solicitud de cancelación, Resend, Inc. (EE. UU.) recibe tu nombre, tu correo y el contenido del mensaje, que puede incluir un enlace de un solo uso o el código del pedido y el protocolo. Solo entrega el mensaje en nombre de la tienda y no usa estos datos para otros fines. No rastreamos si abriste el correo ni en qué enlaces hiciste clic. Base legal: ejecución del contrato, porque estos correos forman parte del funcionamiento de tu cuenta y de tus pedidos (LGPD, art. 7, V).</li>
+            <li><strong>Registro</strong> (nombre, correo electrónico, teléfono, contraseña): para que accedas a tu cuenta y sigas tus pedidos. La contraseña se guarda de forma irreversible (hash); ni siquiera la tienda puede leerla. Base legal: ejecución del contrato (LGPD, art. 7, V).</li>
+            <li><strong>Inicio de sesión con Google</strong> (opcional): recibimos de Google solo tu nombre, correo electrónico y un código que identifica la cuenta. Nunca recibimos tu contraseña. Puedes desconectarla en Mi cuenta → Cuenta de Google. Base legal: ejecución del contrato (LGPD, art. 7, V).</li>
+            <li><strong>Dirección de entrega</strong>: para calcular el envío y enviar el pedido. Base legal: ejecución del contrato (LGPD, art. 7, V).</li>
+            <li id="viacep"><strong>Completar la dirección</strong> (ViaCEP): cuando escribes el código postal (CEP), la tienda consulta ViaCEP (servicio gratuito de consulta de CEP, Brasil) para completar la calle, el barrio y la ciudad. La consulta sale del servidor de la tienda y lleva solo el CEP: ViaCEP no recibe tu nombre, tu correo ni tu dirección IP. Base legal: procedimientos previos a la compra solicitados por ti (LGPD, art. 7, V).</li>
+            <li><strong>Datos del pedido y del pago</strong>: para cumplir el contrato de compra y las obligaciones fiscales. Los datos de la tarjeta se introducen en el entorno del proveedor de pago y no pasan por la tienda. Base legal: ejecución del contrato (LGPD, art. 7, V) y, para las facturas y los registros fiscales, cumplimiento de una obligación legal (LGPD, art. 7, II).</li>
+            <li id="pagbank"><strong>Pago</strong> (PagBank): el pago se realiza en la página segura de PagBank (PagSeguro Internet Instituição de Pagamento S.A., Brasil). Allí introduces tu nombre, CPF, correo y, si pagas con tarjeta, los datos de la tarjeta. Esos datos van directamente a PagBank y la tienda no los recibe ni los guarda. La tienda envía a PagBank solo el código del pedido y el monto, y recibe de vuelta solo el resultado del pago (pagado, rechazado, devuelto). PagBank es una institución de pago regulada por el Banco Central de Brasil y también trata estos datos por cuenta propia, para prevenir fraudes y cumplir sus obligaciones legales, según su propia política de privacidad. Base legal: ejecución del contrato (LGPD, art. 7, V).</li>
+            <li id="registros"><strong>Registros de acceso</strong> (fecha, hora, dirección IP y puerto, página visitada y resultado del acceso, sin cookies, sin lo que escribes en los formularios y sin los parámetros de la dirección): se guardan durante 6 meses, el plazo del Marco Civil de Internet de Brasil (Ley 12.965/2014, art. 15), para la seguridad del sitio (por ejemplo, investigar intentos de intrusión) y para atender órdenes judiciales. Después se eliminan. Base legal: interés legítimo de la tienda en proteger el sitio (LGPD, art. 7, IX).</li>
+            <li id="turnstile"><strong>Protección contra robots</strong> (Cloudflare Turnstile): solo en las páginas de inicio de sesión y registro, Cloudflare, Inc. (EE. UU.) analiza señales técnicas de tu navegador, como la dirección IP, el tipo de navegador (User-Agent) y características de la conexión, para distinguir personas de robots. Estos datos se usan solo para bloquear robots, no para publicidad ni para crear un perfil sobre ti. Base legal: interés legítimo de la tienda en proteger las cuentas y el inventario (LGPD, art. 7, IX). Más detalles en el <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">anexo de privacidad de Turnstile</a> (en inglés).</li>
+            <li id="resend"><strong>Correos de la cuenta, de los pedidos y de cancelación</strong> (Resend): para avisarte que tu cuenta fue creada, crear una nueva contraseña cuando olvidas la actual, confirmar el cambio de correo, avisarte que recibimos tu pedido y que el pago fue confirmado, y confirmar que recibimos tu solicitud de cancelación, Resend, Inc. (EE. UU.) recibe tu nombre, tu correo y el contenido del mensaje, que puede incluir un enlace de un solo uso, el código, los productos y la dirección de entrega del pedido o el protocolo. Solo entrega el mensaje en nombre de la tienda y no usa estos datos para otros fines. No rastreamos si abriste el correo ni en qué enlaces hiciste clic. Base legal: ejecución del contrato, porque estos correos forman parte del funcionamiento de tu cuenta y de tus pedidos (LGPD, art. 7, V).</li>
             <li id="melhorenvio"><strong>Cálculo del envío</strong> (Melhor Envio): para mostrar el precio y el plazo de cada forma de envío, la tienda envía a Melhor Envio (plataforma brasileña de fletes) el código postal (CEP) de entrega, el peso, las medidas y el valor de los productos. No se envían tu nombre, tu correo ni tu CPF. Melhor Envio consulta a las transportadoras asociadas (Correios, Jadlog, Loggi y otras) para devolver los precios. Base legal: procedimientos previos a la compra solicitados por ti (LGPD, art. 7, V).</li>
             <li id="cancelamento"><strong>Solicitud de cancelación</strong>: cuando pides cancelar o desistir de un pedido pagado en Mis pedidos, guardamos la fecha, la hora, el protocolo y el motivo, si escribes uno (es opcional), para que el equipo responda y haga el reembolso. La tienda recibe en su correo de contacto un aviso solo con el código del pedido y el protocolo (el motivo se lee en el panel de la tienda y nunca va por correo); ese correo se reenvía por ImprovMX (servicio de reenvío de correo) a un buzón de Gmail (Google LLC, EE. UU.). El motivo aparece en la exportación de tus datos y se elimina si borras tu cuenta. Al cancelar un pedido aún no pagado, no se pide motivo. Base legal: cumplimiento de una obligación legal, porque la tienda debe recibir y confirmar el desistimiento (Decreto 7.962/2013, art. 5; LGPD, art. 7, II).</li>
         </ul>
 
         <h2 class="h5">Con quién los compartimos</h2>
-        <p>Solo con quienes son necesarios para completar la compra y proteger el sitio: PagBank (pago), transportista/Correios, servicio de alojamiento del sitio, Cloudflare (protección contra robots en el inicio de sesión y el registro), Resend (envío de los correos de la cuenta y de cancelación), Melhor Envio (cálculo del envío) e ImprovMX y Google (reenvío y buzón del correo de contacto de la tienda). No vendemos datos.</p>
+        <p>Solo con quienes son necesarios para completar la compra y proteger el sitio: PagBank (pago), transportista/Correios, Hostinger (alojamiento del sitio), Cloudflare (protección contra robots en el inicio de sesión y el registro), Resend (envío de los correos de la cuenta, de los pedidos y de cancelación), Melhor Envio (cálculo del envío), ViaCEP (completar la dirección a partir del CEP) e ImprovMX y Google (reenvío y buzón del correo de contacto de la tienda). No vendemos datos.</p>
 
-        <h2 class="h5">Transferencia internacional</h2>
-        <p>Cloudflare almacena los datos principalmente en Estados Unidos y en el Espacio Económico Europeo, con las garantías descritas en su <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidad</a> (LGPD, art. 33). Resend envía los correos desde servidores en Brasil (región de São Paulo), pero es una empresa de Estados Unidos y puede tratar los datos allí, con las garantías descritas en su <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">política de privacidad</a> (en inglés) (LGPD, art. 33). El correo de contacto de la tienda se reenvía por ImprovMX a Gmail (Google LLC, EE. UU.). Ambos pueden tratar los mensajes fuera de Brasil, con las garantías descritas en sus políticas de privacidad, como la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad de Google</a> (LGPD, art. 33).</p>
+        <h2 class="h5">Dónde están los datos y transferencia internacional</h2>
+        <p>El sitio, la base de datos y las fotos están en un servidor de Hostinger, en un centro de datos en Brasil.</p>
+        <p>Cloudflare almacena los datos principalmente en Estados Unidos y en el Espacio Económico Europeo, con las garantías descritas en su <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidad</a> (LGPD, art. 33). Resend envía los correos desde servidores en Brasil (región de São Paulo), pero es una empresa de Estados Unidos y puede tratar los datos allí, con las garantías descritas en su <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">política de privacidad</a> (en inglés) (LGPD, art. 33). El correo de contacto de la tienda se reenvía por ImprovMX (ImprovMX Incorporation, EE. UU.), que usa servidores en Estados Unidos y en Europa según su <a href="https://improvmx.com/privacy-policy/" target="_blank" rel="noopener">política de privacidad</a> (en inglés), y llega a un buzón de Gmail (Google LLC, EE. UU.), según la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad de Google</a> (LGPD, art. 33).</p>
 
         <h2 class="h5">Cookies</h2>
         <p>Usamos solo cookies esenciales: inicio de sesión, protección contra fraudes en formularios, el idioma elegido y, guardados en tu navegador, el carrito y el último código postal (CEP) con el que calculaste el envío (olvidado tras 30 días). No usamos cookies de publicidad.</p>
 
         <h2 class="h5">Por cuánto tiempo los guardamos</h2>
-        <p>Datos de la cuenta: mientras exista. Pedidos y facturas: durante el plazo exigido por la legislación fiscal (5 años). Registros de acceso: 6 meses.</p>
+        <ul>
+            <li>Datos de la cuenta: mientras exista.</li>
+            <li>Pedidos y facturas: durante el plazo exigido por la legislación fiscal (5 años).</li>
+            <li>Registros de acceso: 6 meses.</li>
+            <li>Correos enviados: el destinatario y el contenido se eliminan 30 días después del envío, o en el momento, si borras tu cuenta. Queda solo el registro de que el correo salió, durante 5 años.</li>
+            <li>Copias de seguridad (backups): la base de datos y las fotos se copian antes de cada actualización del sitio, y esas copias se eliminan después de 14 días. Además, Hostinger hace una copia semanal automática de todo el servidor (incluidos los registros de acceso), que se sustituye según el ciclo de Hostinger. Un dato eliminado puede seguir en esas copias hasta que se sustituyan, y nunca restauramos un dato que pediste eliminar.</li>
+        </ul>
 
         <h2 class="h5">Tus derechos</h2>
+        <p>Según la LGPD (art. 18), puedes pedir en cualquier momento:</p>
+        <ul>
+            <li>la confirmación de que tratamos tus datos y el acceso a ellos;</li>
+            <li>la corrección de datos incompletos, inexactos o desactualizados;</li>
+            <li>la anonimización, el bloqueo o la eliminación de datos innecesarios, excesivos o tratados en desacuerdo con la ley;</li>
+            <li>la portabilidad de tus datos a otro proveedor;</li>
+            <li>la eliminación de tus datos, salvo los que la ley nos obliga a guardar (como los registros fiscales);</li>
+            <li>la información sobre con quién compartimos tus datos;</li>
+            <li>la información sobre la posibilidad de no dar tu consentimiento y sus consecuencias, y la revocación del consentimiento, cuando el tratamiento dependa de él.</li>
+        </ul>
         <p>
-            En <a href="Account/Manage/PersonalData">Mi cuenta → Datos personales</a> puedes descargar tus datos o eliminar tu cuenta.
+            En <a href="Account/Manage/PersonalData">Mi cuenta → Datos personales</a> puedes, por tu cuenta, descargar tus datos o eliminar tu cuenta.
             Si hay pedidos, los datos de identificación se anonimizan y el registro de la venta se conserva solo durante el plazo legal.
-            Para correcciones o dudas, contáctanos por los canales indicados arriba.
+            Para las demás solicitudes, escríbenos al contacto de privacidad indicado arriba: respondemos en un plazo de hasta 15 días (LGPD, art. 19).
+            También puedes presentar una reclamación ante la Autoridad Nacional de Protección de Datos de Brasil (<a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener">ANPD</a>, en portugués) (LGPD, art. 18, §1).
         </p>
     </article>
 }
@@ -60,45 +80,65 @@ else if (language == "en")
 {
     <article class="panel-box" style="max-width: 820px">
         <h1>Privacy policy</h1>
-        <p class="small text-secondary">Courtesy translation. In case of doubt, the Portuguese version prevails.</p>
+        <p class="small text-secondary">Courtesy translation. In case of doubt, the Portuguese version prevails. Last updated: November 29, 2026.</p>
 
         <h2 class="h5">Who the controller is</h2>
         <p>
             @controller.
             @if (!string.IsNullOrEmpty(store.ContactEmail)) { <text>Privacy contact: <a href="mailto:@store.ContactEmail">@store.ContactEmail</a>.</text> }
         </p>
+        <p>As a small-scale processing agent, the store is not required to appoint a data protection officer (ANPD Resolution CD/ANPD No. 2/2022, art. 11). The privacy contact above is the channel for any matter about your personal data.</p>
 
         <h2 class="h5">What data we collect and why</h2>
         <ul>
-            <li><strong>Registration</strong> (name, email, phone, password): so you can access your account and follow your orders. Your password is stored irreversibly (hashed); not even the store can read it.</li>
-            <li><strong>Sign-in with Google</strong> (optional): we receive from Google only your name, email and a code that identifies the account. We never receive your password. You can disconnect it in My account → Google account.</li>
-            <li><strong>Delivery address</strong>: to calculate shipping and send your order.</li>
-            <li><strong>Order and payment data</strong>: to fulfil the purchase contract and tax obligations. Card details are entered in the payment provider's environment and never pass through the store.</li>
+            <li><strong>Registration</strong> (name, email, phone, password): so you can access your account and follow your orders. Your password is stored irreversibly (hashed); not even the store can read it. Legal basis: performance of the contract (LGPD, art. 7, V).</li>
+            <li><strong>Sign-in with Google</strong> (optional): we receive from Google only your name, email and a code that identifies the account. We never receive your password. You can disconnect it in My account → Google account. Legal basis: performance of the contract (LGPD, art. 7, V).</li>
+            <li><strong>Delivery address</strong>: to calculate shipping and send your order. Legal basis: performance of the contract (LGPD, art. 7, V).</li>
+            <li id="viacep"><strong>Address autofill</strong> (ViaCEP): when you type your postal code (CEP), the store looks it up on ViaCEP (a free Brazilian postal code lookup service) to fill in the street, neighborhood and city. The lookup is made from the store's server and carries only the CEP: ViaCEP does not receive your name, your email or your IP address. Legal basis: pre-contractual steps you asked for (LGPD, art. 7, V).</li>
+            <li><strong>Order and payment data</strong>: to fulfill the purchase contract and tax obligations. Card details are entered in the payment provider's environment and never pass through the store. Legal basis: performance of the contract (LGPD, art. 7, V) and, for invoices and tax records, compliance with a legal obligation (LGPD, art. 7, II).</li>
             <li id="pagbank"><strong>Payment</strong> (PagBank): payment takes place on PagBank's secure page (PagSeguro Internet Instituição de Pagamento S.A., Brazil). There you enter your name, CPF, email and, if you pay by card, your card details. This data goes straight to PagBank; the store neither receives nor stores it. The store sends PagBank only the order code and the amount, and receives back only the payment result (paid, declined, refunded). PagBank is a payment institution regulated by the Central Bank of Brazil and also processes this data on its own behalf, to prevent fraud and meet its legal obligations, under its own privacy policy. Legal basis: performance of the contract (LGPD, art. 7, V).</li>
-            <li><strong>Access records</strong> (date, time and IP): required by Brazil's Internet Civil Framework and used for security (for example, blocking intrusion attempts).</li>
+            <li id="registros"><strong>Access records</strong> (date, time, IP address and port, page visited and the result of the request, with no cookies, nothing you type into forms and no URL parameters): kept for 6 months, the period set by the Brazilian Internet Bill of Rights (Marco Civil da Internet, Law 12,965/2014, art. 15), for the website's security (for example, investigating intrusion attempts) and to comply with court orders. They are deleted afterward. Legal basis: the store's legitimate interest in protecting the website (LGPD, art. 7, IX).</li>
             <li id="turnstile"><strong>Bot protection</strong> (Cloudflare Turnstile): only on the sign-in and registration pages, Cloudflare, Inc. (USA) analyzes technical signals from your browser, such as IP address, browser type (User-Agent) and connection characteristics, to tell people from bots. This data is used only to block bots, not for advertising or to build a profile about you. Legal basis: the store's legitimate interest in protecting accounts and stock (LGPD, art. 7, IX). More details in the <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile privacy addendum</a>.</li>
-            <li id="resend"><strong>Account and cancellation emails</strong> (Resend): to let you know your account was created, create a new password when you forget the current one, confirm an email change and confirm that we received your cancellation request, Resend, Inc. (USA) receives your name, your email and the content of the message, which may include a single-use link or the order code and the protocol. It only delivers the message on behalf of the store and does not use this data for any other purpose. We do not track whether you opened the email or which links you clicked. Legal basis: performance of the contract, because these emails are part of how your account and your orders work (LGPD, art. 7, V).</li>
+            <li id="resend"><strong>Account, order and cancellation emails</strong> (Resend): to let you know your account was created, create a new password when you forget the current one, confirm an email change, let you know we received your order and that the payment was confirmed, and confirm that we received your cancellation request, Resend, Inc. (USA) receives your name, your email and the content of the message, which may include a single-use link, the order code, items and delivery address, or the protocol. It only delivers the message on behalf of the store and does not use this data for any other purpose. We do not track whether you opened the email or which links you clicked. Legal basis: performance of the contract, because these emails are part of how your account and your orders work (LGPD, art. 7, V).</li>
             <li id="melhorenvio"><strong>Shipping quote</strong> (Melhor Envio): to show the price and delivery time of each shipping option, the store sends Melhor Envio (a Brazilian shipping platform) the delivery postal code (CEP) and the weight, size and value of the products. Your name, email and CPF are not sent. Melhor Envio checks its partner carriers (Correios, Jadlog, Loggi and others) to return the prices. Legal basis: pre-contractual steps you asked for (LGPD, art. 7, V).</li>
             <li id="cancelamento"><strong>Cancellation request</strong>: when you ask to cancel or withdraw from a paid order in My orders, we keep the date, the time, the protocol and the reason, if you write one (it is optional), so the team can answer and refund you. The store receives at its contact email a notice with only the order code and the protocol (the reason is read in the store's admin panel and is never sent by email); that email is forwarded by ImprovMX (an email forwarding service) to a Gmail inbox (Google LLC, USA). The reason appears in your data export and is deleted if you delete your account. When you cancel an order that has not been paid yet, no reason is asked. Legal basis: compliance with a legal obligation, because the store must receive and confirm the withdrawal (Decree 7,962/2013, art. 5; LGPD, art. 7, II).</li>
         </ul>
 
         <h2 class="h5">Who we share it with</h2>
-        <p>Only with those needed to complete the purchase and protect the website: PagBank (payment), carrier/Correios, the website hosting service, Cloudflare (bot protection on sign-in and registration), Resend (sending account and cancellation emails), Melhor Envio (shipping quotes) and ImprovMX and Google (forwarding and inbox of the store's contact email). We do not sell data.</p>
+        <p>Only with those needed to complete the purchase and protect the website: PagBank (payment), carrier/Correios, Hostinger (website hosting), Cloudflare (bot protection on sign-in and registration), Resend (sending account, order and cancellation emails), Melhor Envio (shipping quotes), ViaCEP (address autofill from the postal code) and ImprovMX and Google (forwarding and inbox of the store's contact email). We do not sell data.</p>
 
-        <h2 class="h5">International transfer</h2>
-        <p>Cloudflare stores data mainly in the United States and the European Economic Area, with the safeguards described in its <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a> (LGPD, art. 33). Resend sends emails from servers in Brazil (São Paulo region), but it is a United States company and may process the data there, with the safeguards described in its <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a> (LGPD, art. 33). The store's contact email is forwarded by ImprovMX to Gmail (Google LLC, USA). Both may process the messages outside Brazil, with the safeguards described in their privacy policies, such as <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google's privacy policy</a> (LGPD, art. 33).</p>
+        <h2 class="h5">Where the data is and international transfer</h2>
+        <p>The website, the database and the photos are on a Hostinger server, in a data center in Brazil.</p>
+        <p>Cloudflare stores data mainly in the United States and the European Economic Area, with the safeguards described in its <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a> (LGPD, art. 33). Resend sends emails from servers in Brazil (São Paulo region), but it is a United States company and may process the data there, with the safeguards described in its <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a> (LGPD, art. 33). The store's contact email is forwarded by ImprovMX (ImprovMX Incorporation, USA), which uses servers in the United States and Europe under its <a href="https://improvmx.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>, and reaches a Gmail inbox (Google LLC, USA), under <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google's privacy policy</a> (LGPD, art. 33).</p>
 
         <h2 class="h5">Cookies</h2>
         <p>We use only essential cookies: sign-in, protection against form fraud, your chosen language and, stored in your browser, the cart and the last postal code (CEP) you used to calculate shipping (forgotten after 30 days). We do not use advertising cookies.</p>
 
         <h2 class="h5">How long we keep it</h2>
-        <p>Account data: for as long as the account exists. Orders and invoices: for the period required by tax law (5 years). Access records: 6 months.</p>
+        <ul>
+            <li>Account data: for as long as the account exists.</li>
+            <li>Orders and invoices: for the period required by tax law (5 years).</li>
+            <li>Access records: 6 months.</li>
+            <li>Emails sent: the recipient and the content are deleted 30 days after sending, or right away if you delete your account. Only the record that the email was sent remains, for 5 years.</li>
+            <li>Backups: the database and the photos are copied before each website update, and these copies are deleted after 14 days. In addition, Hostinger makes a weekly automatic copy of the whole server (including the access records), which is replaced on Hostinger's cycle. Deleted data may remain in these copies until they are replaced, and we never restore data you asked us to delete.</li>
+        </ul>
 
         <h2 class="h5">Your rights</h2>
+        <p>Under the LGPD (art. 18), you may ask at any time for:</p>
+        <ul>
+            <li>confirmation that we process your data, and access to it;</li>
+            <li>correction of incomplete, inaccurate or outdated data;</li>
+            <li>anonymization, blocking or deletion of data that is unnecessary, excessive or processed in breach of the law;</li>
+            <li>portability of your data to another provider;</li>
+            <li>deletion of your data, except what the law requires us to keep (such as tax records);</li>
+            <li>information about who we share your data with;</li>
+            <li>information about the option of not giving consent and its consequences, and withdrawal of consent, where the processing depends on it.</li>
+        </ul>
         <p>
-            In <a href="Account/Manage/PersonalData">My account → Personal data</a> you can download your data or delete your account.
+            In <a href="Account/Manage/PersonalData">My account → Personal data</a> you can download your data or delete your account yourself.
             If there are orders, identification data is anonymized and the sale record is kept only for the legal period.
-            For corrections or questions, contact us through the channels above.
+            For any other request, write to the privacy contact above: we answer within 15 days (LGPD, art. 19).
+            You may also file a complaint with Brazil's National Data Protection Authority (<a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener">ANPD</a>, in Portuguese) (LGPD, art. 18, §1).
         </p>
     </article>
 }
@@ -106,45 +146,65 @@ else
 {
     <article class="panel-box" style="max-width: 820px">
         <h1>Política de privacidade</h1>
-        <p class="small text-secondary">Modelo inicial baseado na LGPD (Lei 13.709/2018). Revise antes de publicar.</p>
+        <p class="small text-secondary">Última atualização em 29/11/2026.</p>
 
         <h2 class="h5">Quem é o controlador</h2>
         <p>
             @(string.IsNullOrEmpty(store.LegalName) ? store.Name : store.LegalName)@(string.IsNullOrEmpty(store.TaxDocument) ? "" : $", {store.TaxDocument}").
             @if (!string.IsNullOrEmpty(store.ContactEmail)) { <text>Contato para assuntos de privacidade: <a href="mailto:@store.ContactEmail">@store.ContactEmail</a>.</text> }
         </p>
+        <p>Por ser agente de tratamento de pequeno porte, a loja não precisa nomear um encarregado de dados (Resolução CD/ANPD nº 2/2022, art. 11). O contato de privacidade acima é o canal para qualquer assunto sobre os seus dados pessoais.</p>
 
         <h2 class="h5">Quais dados coletamos e por quê</h2>
         <ul>
-            <li><strong>Cadastro</strong> (nome, e-mail, telefone, senha): para você acessar sua conta e acompanhar pedidos. A senha é guardada de forma irreversível (hash); nem a loja consegue lê-la.</li>
-            <li><strong>Login com Google</strong> (opcional): recebemos do Google apenas seu nome, e-mail e um código que identifica a conta. Nunca recebemos sua senha. Você pode desconectar em Minha conta → Conta Google.</li>
-            <li><strong>Endereço de entrega</strong>: para calcular o frete e enviar o pedido.</li>
-            <li><strong>Dados do pedido e do pagamento</strong>: para cumprir o contrato de compra e obrigações fiscais. Os dados do cartão são digitados no ambiente do provedor de pagamento e não passam pela loja.</li>
+            <li><strong>Cadastro</strong> (nome, e-mail, telefone, senha): para você acessar sua conta e acompanhar pedidos. A senha é guardada de forma irreversível (hash); nem a loja consegue lê-la. Base legal: execução do contrato (LGPD, art. 7º, V).</li>
+            <li><strong>Login com Google</strong> (opcional): recebemos do Google apenas seu nome, e-mail e um código que identifica a conta. Nunca recebemos sua senha. Você pode desconectar em Minha conta → Conta Google. Base legal: execução do contrato (LGPD, art. 7º, V).</li>
+            <li><strong>Endereço de entrega</strong>: para calcular o frete e enviar o pedido. Base legal: execução do contrato (LGPD, art. 7º, V).</li>
+            <li id="viacep"><strong>Preenchimento do endereço</strong> (ViaCEP): quando você digita o CEP, a loja consulta o ViaCEP (serviço gratuito de consulta de CEP, Brasil) para preencher rua, bairro e cidade. A consulta parte do servidor da loja e leva só o CEP: o ViaCEP não recebe seu nome, seu e-mail nem o seu endereço IP. Base legal: procedimentos preliminares à compra, a seu pedido (LGPD, art. 7º, V).</li>
+            <li><strong>Dados do pedido e do pagamento</strong>: para cumprir o contrato de compra e obrigações fiscais. Os dados do cartão são digitados no ambiente do provedor de pagamento e não passam pela loja. Base legal: execução do contrato (LGPD, art. 7º, V) e, para as notas e os registros fiscais, cumprimento de obrigação legal (LGPD, art. 7º, II).</li>
             <li id="pagbank"><strong>Pagamento</strong> (PagBank): o pagamento é feito na página segura do PagBank (PagSeguro Internet Instituição de Pagamento S.A., Brasil). Lá você informa nome, CPF, e-mail e, se pagar com cartão, os dados do cartão. Esses dados vão direto para o PagBank, e a loja não os recebe nem os guarda. A loja envia ao PagBank só o código do pedido e o valor, e recebe de volta só o resultado do pagamento (pago, recusado, estornado). O PagBank é uma instituição de pagamento regulada pelo Banco Central e também trata esses dados por conta própria, para prevenir fraudes e cumprir obrigações legais, conforme a política de privacidade dele. Base legal: execução do contrato (LGPD, art. 7º, V).</li>
-            <li><strong>Registros de acesso</strong> (data, hora e IP): exigidos pelo Marco Civil da Internet e usados para segurança (ex.: bloquear tentativas de invasão).</li>
+            <li id="registros"><strong>Registros de acesso</strong> (data, hora, endereço IP e porta, página acessada e resultado do acesso, sem cookies, sem o que você digita nos formulários e sem os parâmetros do endereço): guardados por 6 meses, o prazo do Marco Civil da Internet (Lei 12.965/2014, art. 15), para a segurança do site (ex.: investigar tentativas de invasão) e para atender a ordens judiciais. Depois, são apagados. Base legal: legítimo interesse da loja em proteger o site (LGPD, art. 7º, IX).</li>
             <li id="turnstile"><strong>Proteção contra robôs</strong> (Cloudflare Turnstile): só nas telas de login e cadastro, a Cloudflare, Inc. (EUA) analisa sinais técnicos do seu navegador, como endereço IP, tipo de navegador (User-Agent) e características da conexão, para diferenciar pessoas de robôs. Esses dados são usados só para bloquear robôs, e não para publicidade nem para criar um perfil sobre você. Base legal: legítimo interesse da loja em proteger as contas e o estoque (LGPD, art. 7º, IX). Mais detalhes no <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">aditivo de privacidade do Turnstile</a> (em inglês).</li>
-            <li id="resend"><strong>E-mails da conta e de cancelamento</strong> (Resend): para avisar que sua conta foi criada, criar uma nova senha quando você esquece a atual, confirmar a troca de e-mail e confirmar que recebemos sua solicitação de cancelamento, a Resend, Inc. (EUA) recebe seu nome, seu e-mail e o conteúdo da mensagem, que pode incluir um link de uso único ou o código do pedido e o protocolo. Ela só entrega a mensagem em nome da loja e não usa esses dados para outros fins. Não rastreamos se você abriu o e-mail nem em quais links clicou. Base legal: execução do contrato, porque esses e-mails fazem parte do funcionamento da sua conta e dos seus pedidos (LGPD, art. 7º, V).</li>
+            <li id="resend"><strong>E-mails da conta, dos pedidos e de cancelamento</strong> (Resend): para avisar que sua conta foi criada, criar uma nova senha quando você esquece a atual, confirmar a troca de e-mail, avisar que recebemos seu pedido e que o pagamento foi confirmado, e confirmar que recebemos sua solicitação de cancelamento, a Resend, Inc. (EUA) recebe seu nome, seu e-mail e o conteúdo da mensagem, que pode incluir um link de uso único, o código, os itens e o endereço de entrega do pedido ou o protocolo. Ela só entrega a mensagem em nome da loja e não usa esses dados para outros fins. Não rastreamos se você abriu o e-mail nem em quais links clicou. Base legal: execução do contrato, porque esses e-mails fazem parte do funcionamento da sua conta e dos seus pedidos (LGPD, art. 7º, V).</li>
             <li id="melhorenvio"><strong>Cálculo do frete</strong> (Melhor Envio): para mostrar o preço e o prazo de cada forma de entrega, a loja envia ao Melhor Envio (plataforma brasileira de fretes) o CEP de entrega e o peso, as medidas e o valor dos produtos. Seu nome, seu e-mail e seu CPF não são enviados. O Melhor Envio consulta as transportadoras parceiras (Correios, Jadlog, Loggi e outras) para devolver os preços. Base legal: procedimentos preliminares à compra, a seu pedido (LGPD, art. 7º, V).</li>
             <li id="cancelamento"><strong>Solicitação de cancelamento</strong>: quando você pede o cancelamento ou a desistência de um pedido pago em Meus pedidos, guardamos a data, a hora, o protocolo e o motivo, se você escrever um (é opcional), para a equipe responder e fazer o reembolso. A loja recebe no e-mail de contato um aviso só com o código do pedido e o protocolo (o motivo é lido no painel da loja e nunca vai por e-mail); esse e-mail é repassado pelo ImprovMX (serviço de encaminhamento de e-mail) para uma caixa do Gmail (Google LLC, EUA). O motivo aparece na exportação dos seus dados e é apagado se você excluir a conta. Ao cancelar um pedido ainda não pago, nenhum motivo é pedido. Base legal: cumprimento de obrigação legal, porque a loja precisa receber e confirmar a desistência (Decreto 7.962/2013, art. 5º; LGPD, art. 7º, II).</li>
         </ul>
 
         <h2 class="h5">Com quem compartilhamos</h2>
-        <p>Somente com quem é necessário para concluir a compra e proteger o site: PagBank (pagamento), transportadora/Correios, serviço de hospedagem do site, Cloudflare (proteção contra robôs no login e no cadastro), Resend (envio dos e-mails da conta e de cancelamento), Melhor Envio (cálculo do frete) e ImprovMX e Google (encaminhamento e caixa do e-mail de contato da loja). Não vendemos dados.</p>
+        <p>Somente com quem é necessário para concluir a compra e proteger o site: PagBank (pagamento), transportadora/Correios, Hostinger (hospedagem do site), Cloudflare (proteção contra robôs no login e no cadastro), Resend (envio dos e-mails da conta, dos pedidos e de cancelamento), Melhor Envio (cálculo do frete), ViaCEP (preenchimento do endereço pelo CEP) e ImprovMX e Google (encaminhamento e caixa do e-mail de contato da loja). Não vendemos dados.</p>
 
-        <h2 class="h5">Transferência internacional</h2>
-        <p>A Cloudflare armazena os dados principalmente nos Estados Unidos e no Espaço Econômico Europeu, com as salvaguardas descritas na <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidade dela</a> (LGPD, art. 33). A Resend envia os e-mails a partir de servidores no Brasil (região de São Paulo), mas é uma empresa dos Estados Unidos e pode tratar os dados lá, com as salvaguardas descritas na <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">política de privacidade dela</a> (em inglês) (LGPD, art. 33). O e-mail de contato da loja é encaminhado pelo ImprovMX para o Gmail (Google LLC, EUA). Os dois podem tratar as mensagens fora do Brasil, com as salvaguardas descritas nas políticas de privacidade deles, como a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">política de privacidade do Google</a> (LGPD, art. 33).</p>
+        <h2 class="h5">Onde ficam os dados e transferência internacional</h2>
+        <p>O site, o banco de dados e as fotos ficam num servidor da Hostinger, em data center no Brasil.</p>
+        <p>A Cloudflare armazena os dados principalmente nos Estados Unidos e no Espaço Econômico Europeu, com as salvaguardas descritas na <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidade dela</a> (LGPD, art. 33). A Resend envia os e-mails a partir de servidores no Brasil (região de São Paulo), mas é uma empresa dos Estados Unidos e pode tratar os dados lá, com as salvaguardas descritas na <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">política de privacidade dela</a> (em inglês) (LGPD, art. 33). O e-mail de contato da loja é encaminhado pelo ImprovMX (ImprovMX Incorporation, EUA), que usa servidores nos Estados Unidos e na Europa, conforme a <a href="https://improvmx.com/privacy-policy/" target="_blank" rel="noopener">política de privacidade dele</a> (em inglês), e chega a uma caixa do Gmail (Google LLC, EUA), conforme a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">política de privacidade do Google</a> (LGPD, art. 33).</p>
 
         <h2 class="h5">Cookies</h2>
         <p>Usamos apenas cookies essenciais: login, proteção contra fraudes em formulários, o idioma escolhido e, guardados no seu navegador, o carrinho e o último CEP com que você calculou o frete (esquecido depois de 30 dias). Não usamos cookies de publicidade.</p>
 
         <h2 class="h5">Por quanto tempo guardamos</h2>
-        <p>Dados da conta: enquanto ela existir. Pedidos e notas: pelo prazo exigido pela legislação fiscal (5 anos). Registros de acesso: 6 meses.</p>
+        <ul>
+            <li>Dados da conta: enquanto ela existir.</li>
+            <li>Pedidos e notas: pelo prazo exigido pela legislação fiscal (5 anos).</li>
+            <li>Registros de acesso: 6 meses.</li>
+            <li>E-mails enviados: o destinatário e o conteúdo são apagados 30 dias depois do envio, ou na hora, se você excluir a conta. Fica só o registro de que o e-mail saiu, por 5 anos.</li>
+            <li>Cópias de segurança (backups): o banco de dados e as fotos são copiados antes de cada atualização do site, e essas cópias são apagadas depois de 14 dias. Além disso, a Hostinger faz uma cópia semanal automática do servidor inteiro (inclusive dos registros de acesso), substituída no ciclo da Hostinger. Um dado excluído pode continuar nessas cópias até elas serem substituídas, e nunca restauramos um dado que você pediu para apagar.</li>
+        </ul>
 
         <h2 class="h5">Seus direitos</h2>
+        <p>Pela LGPD (art. 18), você pode pedir a qualquer momento:</p>
+        <ul>
+            <li>a confirmação de que tratamos seus dados e o acesso a eles;</li>
+            <li>a correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;</li>
+            <li>a portabilidade dos seus dados a outro fornecedor;</li>
+            <li>a eliminação dos seus dados, menos os que a lei obriga a guardar (como os registros fiscais);</li>
+            <li>a informação sobre com quem compartilhamos seus dados;</li>
+            <li>a informação sobre a possibilidade de não dar consentimento e as consequências, e a revogação do consentimento, quando o tratamento depender dele.</li>
+        </ul>
         <p>
-            Em <a href="Account/Manage/PersonalData">Minha conta → Dados pessoais</a> você pode baixar seus dados ou excluir sua conta.
+            Em <a href="Account/Manage/PersonalData">Minha conta → Dados pessoais</a> você pode, por conta própria, baixar seus dados ou excluir sua conta.
             Se houver pedidos, os dados de identificação são anonimizados e o registro da venda é mantido apenas pelo prazo legal.
-            Para correções ou dúvidas, fale com a gente pelos canais acima.
+            Para os demais pedidos, escreva para o contato de privacidade acima: respondemos em até 15 dias (LGPD, art. 19).
+            Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (<a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener">ANPD</a>) (LGPD, art. 18, §1º).
         </p>
     </article>
 }
