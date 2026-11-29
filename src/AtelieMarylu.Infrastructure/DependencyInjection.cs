@@ -1,6 +1,7 @@
 using AtelieMarylu.Domain.Shipping;
 using AtelieMarylu.Domain.Payments;
 using AtelieMarylu.Domain.Email;
+using AtelieMarylu.Domain.Text;
 using AtelieMarylu.Infrastructure.Data;
 using AtelieMarylu.Infrastructure.Integrations;
 using Microsoft.AspNetCore.DataProtection;
@@ -122,8 +123,10 @@ public static class DependencyInjection
                 "MelhorEnvio:Sandbox precisa ser false fora de Development (no servidor: MELHORENVIO_SANDBOX=false).")
             .Validate(o => !o.IsActive || o.NormalizedOriginPostalCode is not null,
                 "MelhorEnvio:OriginPostalCode precisa ser o CEP do ateliê, com 8 dígitos (no servidor: MELHORENVIO_ORIGIN_POSTAL_CODE).")
-            .Validate(o => !o.IsActive || o.ContactEmail.Contains('@'),
-                "MelhorEnvio:ContactEmail precisa ser o e-mail de contato da loja: o Melhor Envio exige (no servidor: MELHORENVIO_CONTACT_EMAIL).")
+            // Mesma regra do Store:ContactEmail. Ele vai no User-Agent (TryAddWithoutValidation): sem a regra, uma
+            // quebra de linha na configuração injetaria cabeçalhos em toda chamada ao Melhor Envio.
+            .Validate(o => !o.IsActive || ContactEmailAddress.IsValid(o.ContactEmail),
+                "MelhorEnvio:ContactEmail precisa ser o e-mail de contato da loja, só o endereço: o Melhor Envio exige (no servidor: MELHORENVIO_CONTACT_EMAIL).")
             .Validate(o => o.HasValidServices,
                 "MelhorEnvio:Services precisa ser uma lista de números separados por vírgula (ex.: 1,2,17) ou ficar vazio.")
             .ValidateOnStart();

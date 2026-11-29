@@ -47,7 +47,9 @@ services:
       Store__LegalName: ${LOJA_RAZAO_SOCIAL:-}
       Store__TaxDocument: ${LOJA_DOCUMENTO:-}
       Store__Address: ${LOJA_ENDERECO:-}
-      Store__ContactEmail: ${LOJA_EMAIL:-}
+      # Obrigatório (AML-0048): sem ele, o compose para ANTES de trocar o container e a loja antiga continua no ar.
+      # O formato é conferido pela aplicação (ContactEmailAddress), quando sobe.
+      Store__ContactEmail: ${LOJA_EMAIL:?Defina LOJA_EMAIL no .env.producao (e-mail de contato da loja, AML-0048)}
       Store__Phone: ${LOJA_TELEFONE:-}
       Store__WhatsApp: ${LOJA_WHATSAPP:-}
       Store__GoogleReviewUrl: ${LOJA_LINK_AVALIACAO_GOOGLE:-}

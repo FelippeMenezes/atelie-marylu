@@ -8,21 +8,13 @@ namespace AtelieMarylu.Tests;
 
 public partial class LocalizationTests
 {
-    private static readonly string WebProject = FindWebProject();
+    private static readonly string WebProject = RepositoryPaths.WebProject;
 
     [GeneratedRegex("""\bL\["((?:[^"\\]|\\.)*)"[,\]]""")]
     private static partial Regex LocalizerCall();
 
     [GeneratedRegex(@"\{\d+\}")]
     private static partial Regex Placeholder();
-
-    private static string FindWebProject()
-    {
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "AtelieMarylu.slnx")))
-            folder = folder.Parent;
-        return Path.Join(folder!.FullName, "src", "AtelieMarylu.Web");
-    }
 
     private static Dictionary<string, string> ReadResource(string language) =>
         XDocument.Load(Path.Join(WebProject, "Resources", $"SharedResource.{language}.resx"))
@@ -104,10 +96,7 @@ public class ValidationMessageTranslationTests
     [InlineData("es")]
     public void Every_validation_message_has_a_translation(string language)
     {
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder is not null && !File.Exists(Path.Join(folder.FullName, "AtelieMarylu.slnx")))
-            folder = folder.Parent;
-        var translations = System.Xml.Linq.XDocument.Load(Path.Join(folder!.FullName, "src", "AtelieMarylu.Web", "Resources", $"SharedResource.{language}.resx"))
+        var translations = System.Xml.Linq.XDocument.Load(Path.Join(RepositoryPaths.WebProject, "Resources", $"SharedResource.{language}.resx"))
             .Root!.Elements("data").Select(d => d.Attribute("name")!.Value).ToHashSet();
 
         const System.Reflection.BindingFlags all = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic

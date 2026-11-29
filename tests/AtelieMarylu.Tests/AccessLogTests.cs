@@ -7,8 +7,7 @@ namespace AtelieMarylu.Tests;
 // "6 meses"). Estes testes amarram o Caddyfile ao que a política promete (AML-0047).
 public partial class AccessLogTests
 {
-    private static readonly string Root = FindRoot();
-    private static readonly string Caddyfile = File.ReadAllText(Path.Join(Root, "deploy", "Caddyfile"));
+    private static readonly string Caddyfile = File.ReadAllText(RepositoryPaths.FromRoot("deploy", "Caddyfile"));
 
     // Os mesmos filtros precisam estar no log padrão (erros, ex.: 502 durante o deploy) e no de acesso
     private const string StripQueryString = "request>uri regexp [?#].*$ \"\"";
@@ -19,14 +18,6 @@ public partial class AccessLogTests
 
     [GeneratedRegex(@"roll_keep\s+(\d+)\s")]
     private static partial Regex KeepCount();
-
-    private static string FindRoot()
-    {
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder is not null && !File.Exists(Path.Join(folder.FullName, "AtelieMarylu.slnx")))
-            folder = folder.Parent;
-        return folder!.FullName;
-    }
 
     private static int Count(string text, string value) => text.Split(value).Length - 1;
 
@@ -55,7 +46,7 @@ public partial class AccessLogTests
     [Fact]
     public void Privacy_policy_promises_what_the_caddyfile_does()
     {
-        var policy = File.ReadAllText(Path.Join(Root, "src", "AtelieMarylu.Web", "Components", "Pages", "Legal", "PrivacyPolicy.razor"));
+        var policy = File.ReadAllText(Path.Join(RepositoryPaths.WebProject, "Components", "Pages", "Legal", "PrivacyPolicy.razor"));
 
         Assert.Contains("sem os parâmetros do endereço", policy);
         Assert.Contains("guardados por 6 meses", policy);

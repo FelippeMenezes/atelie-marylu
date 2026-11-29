@@ -229,6 +229,17 @@ public static class ServiceCollectionExtensions
     {
         services.AddOptions<ShopOptions>().Bind(configuration.GetSection(ShopOptions.SectionName)).ValidateDataAnnotations()
             .Validate(o => o.HasValidPublicBaseUrl, "Store:PublicBaseUrl precisa ser o endereço https da loja, sem caminho (ex.: https://www.ateliemarylu.com.br).")
+            // O Validate<IHostEnvironment> recebe o ambiente pela injeção de dependência, como o ResendOptions na Infrastructure.
+            // Fora de Development, sempre obrigatório. Em Development, pode ficar vazio (para rodar o projeto sem
+            // configurar nada), mas preenchido errado trava também: o erro aparece na máquina de quem configurou,
+            // e não só no deploy. "Vazio" é IsNullOrEmpty, o mesmo teste do rodapé e das políticas: só espaços é
+            // valor errado, e não vazio (senão a página mostraria um mailto: de espaços).
+            // No servidor, a primeira trava é o ${LOJA_EMAIL:?} do docker-compose.prod.yml: ela barra o deploy antes de
+            // trocar o container, e a loja antiga continua no ar. Esta aqui confere o formato.
+            .Validate<IHostEnvironment>((o, env) =>
+                    o.HasValidContactEmail || (env.IsDevelopment() && string.IsNullOrEmpty(o.ContactEmail)),
+                "Configure Store:ContactEmail com o e-mail de contato da loja, só o endereço (no servidor: LOJA_EMAIL no .env.producao). " +
+                "É o canal de privacidade que as políticas mostram para as clientes.")
             .ValidateOnStart();
 
         services.AddSingleton(TimeProvider.System);

@@ -116,10 +116,7 @@ public class SeoEndpointTests(TestDatabase database) : IClassFixture<TestDatabas
     public void Store_pipeline_runs_the_cache_after_sign_in()
     {
         // O teste acima prova o comportamento com a ordem certa; este garante que a loja continua nessa ordem
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder is not null && !File.Exists(Path.Join(folder.FullName, "AtelieMarylu.slnx")))
-            folder = folder.Parent;
-        var pipeline = File.ReadAllText(Path.Join(folder!.FullName, "src", "AtelieMarylu.Web", "Extensions", "WebApplicationExtensions.cs"));
+        var pipeline = File.ReadAllText(Path.Join(RepositoryPaths.WebProject, "Extensions", "WebApplicationExtensions.cs"));
 
         var cache = pipeline.IndexOf("app.UseOutputCache()", StringComparison.Ordinal);
         Assert.True(cache > 0, "UseOutputCache sumiu do pipeline");

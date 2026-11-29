@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AtelieMarylu.Domain.Text;
 
 namespace AtelieMarylu.Web.Configuration;
 
@@ -46,6 +47,11 @@ public class ShopOptions
     public string PublicUrl(string path) => new Uri(new Uri(PublicBaseUrl), path).AbsoluteUri;
 
     public bool HasLegalData => !string.IsNullOrWhiteSpace(TaxDocument);
+
+    // O e-mail de contato é o canal de privacidade da loja (encarregado de dados, Resolução CD/ANPD nº 2/2022,
+    // art. 11), aparece nas políticas e no rodapé como link mailto: e recebe o aviso de cancelamento (OrderEmails).
+    // Validado quando a aplicação sobe (AddStoreServices), com a mesma regra do MelhorEnvio:ContactEmail.
+    public bool HasValidContactEmail => ContactEmailAddress.IsValid(ContactEmail);
 
     // Só aceita https: o link vai num botão para a cliente, e um endereço mal digitado na configuração
     // (sem https://) viraria um link relativo quebrado dentro da loja
