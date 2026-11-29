@@ -1,0 +1,56 @@
+@* Camada das tesourinhas que caem cortando dentro de uma caixa de frete (js/scissors.js).
+   Uso: a caixa leva a classe "shipping-quote" e tem este componente dentro dela; a lista de cotação
+   leva o atributo data-quote-results. Antes de trocar a cotação, chame SnapshotAsync (guarda a antiga);
+   depois que a tela renderizar (no OnAfterRenderAsync de quem usa), chame RevealAsync. Chame RevealAsync
+   sempre que a cotação mudar, inclusive quando ela sumir (erro, CEP trocado): sem lista, ele só limpa
+   a camada, e a cópia da cotação antiga nunca fica presa na tela.
+   O Blazor sempre renderiza esta div vazia, e só o JS põe elementos nela. *@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject ILogger<ScissorsLayer> Logger
+
+<div class="scissors-layer" aria-hidden="true" @ref="layer"></div>
+
+@code {
+    private ElementReference layer;
+    private IJSObjectReference? module;
+
+    // Baixa o módulo logo que a tela fica interativa, para a primeira cotação não esperar por ele
+    protected override Task OnAfterRenderAsync(bool firstRender) => firstRender ? RunAsync(function: null) : Task.CompletedTask;
+
+    public Task SnapshotAsync() => RunAsync("snapshot");
+
+    public Task RevealAsync() => RunAsync("reveal");
+
+    // O efeito é só enfeite: se o JS falhar, a cotação aparece normalmente, sem tesouras
+    private async Task RunAsync(string? function)
+    {
+        try
+        {
+            module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/scissors.js");
+            if (function is not null) await module.InvokeVoidAsync(function, layer);
+        }
+        catch (Exception ex) when (ex is JSException or TaskCanceledException)
+        {
+            // Erro no JS ou navegador sem responder dentro do prazo do interop
+            Logger.LogDebug(ex, "Efeito das tesourinhas falhou ({Function})", function ?? "import");
+        }
+        catch (JSDisconnectedException)
+        {
+            // A cliente saiu da página no meio do cálculo
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module is null) return;
+        try
+        {
+            await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // O navegador já fechou a conexão; não há o que liberar do lado dele
+        }
+    }
+}
