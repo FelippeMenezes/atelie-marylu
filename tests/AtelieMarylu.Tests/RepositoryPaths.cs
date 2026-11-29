@@ -9,7 +9,9 @@ internal static class RepositoryPaths
 
     public static readonly string WebProject = FromRoot("src", "AtelieMarylu.Web");
 
-    public static string FromRoot(params string[] parts) => Path.Combine([Root, .. parts]);
+    // Path.Join, e não Path.Combine: com uma parte absoluta (ex.: "/deploy"), o Combine descartaria a raiz em silêncio
+    // e o teste leria um arquivo fora do repositório
+    public static string FromRoot(params string[] parts) => Path.Join([Root, .. parts]);
 
     private static string FindRoot()
     {

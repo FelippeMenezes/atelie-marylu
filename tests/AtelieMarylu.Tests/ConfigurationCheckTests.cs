@@ -20,7 +20,7 @@ public class ConfigurationCheckTests
     public void Valid_configuration_passes_with_exit_code_zero()
     {
         using var services = Build(ValidProduction);
-        var output = new StringWriter();
+        using var output = new StringWriter();
 
         Assert.Equal(0, services.WriteConfigurationReport(output));
         Assert.Contains("Configuração OK.", output.ToString());
@@ -36,7 +36,7 @@ public class ConfigurationCheckTests
             ["AllowedHosts"] = "*",
             ["Store:ContactEmail"] = "contato@ateliemarylu",
         });
-        var output = new StringWriter();
+        using var output = new StringWriter();
 
         Assert.Equal(1, services.WriteConfigurationReport(output));
         Assert.Contains("Store:ContactEmail", output.ToString());

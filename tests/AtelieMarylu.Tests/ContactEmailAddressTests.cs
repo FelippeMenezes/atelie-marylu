@@ -75,12 +75,15 @@ public class ContactEmailAddressTests
     private static string EmailOfLength(int length)
     {
         const string local = "contato@";
-        var domain = "ateliemarylu.com.br";
-        while (local.Length + domain.Length < length)
+        const string domain = "ateliemarylu.com.br";
+        var labels = new List<string>();
+        var missing = length - local.Length - domain.Length;
+        while (missing > 0)
         {
-            var label = Math.Min(63, length - local.Length - domain.Length - 1);
-            domain = new string('a', label) + "." + domain;
+            var label = Math.Min(63, missing - 1);   // cada rótulo vem com o ponto que o separa do próximo
+            labels.Add(new string('a', label));
+            missing -= label + 1;
         }
-        return local + domain;
+        return local + string.Join('.', [.. labels, domain]);
     }
 }
