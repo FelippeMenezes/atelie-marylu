@@ -93,7 +93,7 @@ dotnet ef migrations add NameOfTheChange -p src/AtelieMarylu.Infrastructure -s s
 
 ## Pagamento
 
-Em produção, o pagamento (PIX e cartão) é feito pelo Checkout PagBank, e o token é obrigatório: sem ele, a loja não sobe fora de Development. Em desenvolvimento, sem token, o pagamento é simulado: na página do pedido aparece o botão **Simular pagamento aprovado**, que passa pelo mesmo caminho do webhook real. Com o token do sandbox do PagBank no `user-secrets`, dá para pagar de mentira na página do PagBank, sem mover dinheiro.
+Em produção, o pagamento (PIX e cartão) é feito pelo Checkout PagBank, e o token é obrigatório: sem ele, a loja não sobe fora de Development. Em desenvolvimento, com o token do sandbox **e** um endereço público (túnel) no `user-secrets` (`PagBank:Token` e `PagBank:PublicBaseUrl`), dá para pagar de mentira na página do PagBank, sem mover dinheiro. Faltando qualquer um dos dois, o pagamento é simulado: na página do pedido aparece o botão **Simular pagamento aprovado**, que passa pelo mesmo caminho do webhook real. Em Development, a loja não sobe com `PagBank:Sandbox=false`: a máquina local nunca cobra de verdade.
 
 ## Produção
 
