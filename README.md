@@ -91,9 +91,9 @@ dotnet tool restore
 dotnet ef migrations add NameOfTheChange -p src/AtelieMarylu.Infrastructure -s src/AtelieMarylu.Web -o Data/Migrations
 ```
 
-## Pagamento simulado
+## Pagamento
 
-Até a integração com o Mercado Pago, o pagamento é simulado. Na página do pedido, em desenvolvimento, aparece o botão **Simular pagamento aprovado**. Ele usa o mesmo caminho que o webhook real vai usar.
+Em produção, o pagamento (PIX e cartão) é feito pelo Checkout PagBank, e o token é obrigatório: sem ele, a loja não sobe fora de Development. Em desenvolvimento, com o token do sandbox **e** um endereço público (túnel) no `user-secrets` (`PagBank:Token` e `PagBank:PublicBaseUrl`), dá para pagar de mentira na página do PagBank, sem mover dinheiro. Faltando qualquer um dos dois, o pagamento é simulado: na página do pedido aparece o botão **Simular pagamento aprovado**, que passa pelo mesmo caminho do webhook real. Em Development, a loja não sobe com `PagBank:Sandbox=false`: a máquina local nunca cobra de verdade.
 
 ## Produção
 

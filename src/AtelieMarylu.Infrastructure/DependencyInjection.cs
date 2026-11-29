@@ -37,13 +37,21 @@ public static class DependencyInjection
         AddShipping(services, configuration, environment);
 
         // Pagamento: com token e endereço público do PagBank, cobra de verdade pelo Checkout PagBank
-        // (em desenvolvimento, no sandbox). Sem eles, o simulado, cujo webhook só existe em Development.
+        // (em desenvolvimento, no sandbox). Sem eles, o simulado, que só existe em Development.
         var pagBankSection = configuration.GetSection(PagBankOptions.SectionName);
         services.AddOptions<PagBankOptions>()
             .Bind(pagBankSection)
+            // Com o simulado em produção, a cliente fecha o pedido, ninguém consegue pagar (o webhook dele fica
+            // fechado) e o pedido expira: venda perdida sem nenhum erro no log (AML-0050).
+            .Validate(o => o.IsActive || environment.IsDevelopment(),
+                "PagBank:Token e PagBank:PublicBaseUrl são obrigatórios fora de Development (no servidor: PAGBANK_TOKEN e PAGBANK_PUBLIC_BASE_URL).")
             // Um pagamento do sandbox não move dinheiro. Em produção, ele marcaria um pedido real como pago.
             .Validate(o => !o.IsActive || !o.Sandbox || environment.IsDevelopment(),
                 "PagBank:Sandbox precisa ser false fora de Development (no servidor: PAGBANK_SANDBOX=false).")
+            // O espelho da regra acima (AML-0050): com o token de produção e Sandbox=false, a loja local cobraria
+            // dinheiro de verdade na conta da Marylu. Testar contra a produção não é caminho de desenvolvimento.
+            .Validate(o => !o.IsActive || o.Sandbox || !environment.IsDevelopment(),
+                "Em Development, PagBank:Sandbox precisa ser true: a loja local nunca cobra de verdade (use o token do sandbox).")
             .Validate(o => !o.IsActive || (Uri.TryCreate(o.PublicBaseUrl, UriKind.Absolute, out var url) && url.Scheme == Uri.UriSchemeHttps),
                 "PagBank:PublicBaseUrl precisa ser um endereço https completo (ex.: https://www.ateliemarylu.com.br).")
             .ValidateOnStart();
