@@ -10,13 +10,6 @@ namespace AtelieMarylu.Web.Extensions;
 
 public static class WebApplicationExtensions
 {
-    // Em produção, aceitar qualquer Host abre espaço para ataques de "host header"
-    public static void EnsureAllowedHostsIsConfigured(this WebApplication app)
-    {
-        if (!app.Environment.IsDevelopment() && app.Configuration["AllowedHosts"] is null or "*")
-            throw new InvalidOperationException("Defina AllowedHosts com o domínio da loja (ex.: ateliemarylu.com.br) antes de rodar em produção.");
-    }
-
     // O "pipeline": o caminho que toda requisição percorre. A ordem das linhas importa.
     public static WebApplication UseStorePipeline(this WebApplication app)
     {

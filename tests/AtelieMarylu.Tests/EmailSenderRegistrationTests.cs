@@ -3,7 +3,6 @@ using AtelieMarylu.Infrastructure;
 using AtelieMarylu.Infrastructure.Integrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
@@ -46,7 +45,7 @@ public class EmailSenderRegistrationTests
     [Fact]
     public async Task Logging_client_refuses_outside_development()
     {
-        var client = new LoggingEmailClient(NullLogger<LoggingEmailClient>.Instance, new FakeEnvironment(Environments.Production));
+        var client = new LoggingEmailClient(NullLogger<LoggingEmailClient>.Instance, new TestHostEnvironment(Environments.Production));
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => client.SendAsync(
             new EmailMessage("cliente@teste.local", "Assunto", "<a href=\"https://loja.teste/Account/ResetPassword?code=segredo\">x</a>")));
@@ -67,16 +66,8 @@ public class EmailSenderRegistrationTests
 
         var services = new ServiceCollection();
         services.AddLogging();
-        services.AddSingleton<IHostEnvironment>(new FakeEnvironment(environment));
-        services.AddInfrastructure(new ConfigurationBuilder().AddInMemoryCollection(settings).Build(), new FakeEnvironment(environment));
+        services.AddSingleton<IHostEnvironment>(new TestHostEnvironment(environment));
+        services.AddInfrastructure(new ConfigurationBuilder().AddInMemoryCollection(settings).Build(), new TestHostEnvironment(environment));
         return services.BuildServiceProvider();
-    }
-
-    private sealed class FakeEnvironment(string name) : IHostEnvironment
-    {
-        public string EnvironmentName { get; set; } = name;
-        public string ApplicationName { get; set; } = "AtelieMarylu.Tests";
-        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
-        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
     }
 }

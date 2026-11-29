@@ -8,18 +8,10 @@ namespace AtelieMarylu.Tests;
 // quebrado não dá erro no build: o navegador só para de oferecer "Instalar app", sem avisar ninguém.
 public partial class PwaTests
 {
-    private static readonly string WwwRoot = FindWwwRoot();
+    private static readonly string WwwRoot = Path.Join(RepositoryPaths.WebProject, "wwwroot");
 
     [GeneratedRegex(@"'(/[^']+)'")]
     private static partial Regex QuotedPath();
-
-    private static string FindWwwRoot()
-    {
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (folder is not null && !File.Exists(Path.Join(folder.FullName, "AtelieMarylu.slnx")))
-            folder = folder.Parent;
-        return Path.Join(folder!.FullName, "src", "AtelieMarylu.Web", "wwwroot");
-    }
 
     private static string LocalPath(string url) => Path.Join(WwwRoot, url.TrimStart('/'));
 

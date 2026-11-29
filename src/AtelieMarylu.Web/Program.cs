@@ -18,7 +18,13 @@ builder.Services
 
 var app = builder.Build();
 
-app.EnsureAllowedHostsIsConfigured();
+// Preflight do deploy (seção 4.3 do manual): só confere a configuração e sai, sem banco nem porta
+if (args.Contains(ConfigurationCheckExtensions.Flag))
+    return app.RunConfigurationCheck();
+
+// A configuração é conferida antes das migrations: com um valor errado, a loja para aqui, sem mexer no banco
+if (!await app.EnsureValidConfigurationAsync())
+    return 1;
 
 await DatabaseSeeder.RunAsync(app.Services, app.Environment.IsDevelopment());
 
@@ -26,3 +32,4 @@ app.UseStorePipeline();
 app.MapStoreEndpoints();
 
 app.Run();
+return 0;
