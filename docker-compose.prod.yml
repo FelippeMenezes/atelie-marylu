@@ -21,6 +21,7 @@ services:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-dados:/data        # certificados HTTPS (não perder, senão pede de novo ao Let's Encrypt)
       - caddy-config:/config
+      - caddy-logs:/var/log/caddy  # registros de acesso, 6 meses (Marco Civil); fora do backup.sh
     depends_on:
       - app
     networks:
@@ -110,3 +111,4 @@ volumes:
   fotos:
   caddy-dados:
   caddy-config:
+  caddy-logs:

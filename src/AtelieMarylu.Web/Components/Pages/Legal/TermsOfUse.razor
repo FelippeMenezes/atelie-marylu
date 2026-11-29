@@ -7,6 +7,10 @@
     var store = Options.Value;
     var language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     var operatorText = (string.IsNullOrEmpty(store.LegalName) ? store.Name : store.LegalName) + (string.IsNullOrEmpty(store.TaxDocument) ? "" : $", {store.TaxDocument}") + (string.IsNullOrEmpty(store.Address) ? "" : $", {store.Address}");
+    // Os números vêm da configuração (ShopOptions), os mesmos que o checkout usa: a página nunca promete outra coisa.
+    // Formatado pela cultura da página: 2,5% em pt-BR e es, 2.5% em en.
+    var pixDiscount = store.PixDiscountPercent.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture);
+    var installments = store.InterestFreeInstallments;
 }
 <PageTitle>@L["Terms of use"] · @store.Name</PageTitle>
 
@@ -14,7 +18,7 @@
 {
     <article class="panel-box" style="max-width: 820px">
         <h1>Términos de uso</h1>
-        <p class="small text-secondary">Traducción de cortesía. En caso de duda, prevalece la versión en portugués.</p>
+        <p class="small text-secondary">Traducción de cortesía. En caso de duda, prevalece la versión en portugués. Última actualización: 29/11/2026.</p>
 
         <h2 class="h5">Sobre la tienda</h2>
         <p>Este sitio es operado por @operatorText.</p>
@@ -22,10 +26,18 @@
         <h2 class="h5">Pedidos y precios</h2>
         <ul>
             <li>El pedido solo se confirma tras la aprobación del pago. Los pedidos no pagados dentro del plazo informado se cancelan automáticamente.</li>
-            <li>Los precios valen en el momento de confirmar el pedido. El descuento PIX vale solo para pagos por PIX.</li>
+            <li>Los precios valen en el momento en que se hace el pedido. El descuento PIX vale solo para pagos por PIX.</li>
             <li>Las fotos representan la pieza, pero al ser un trabajo artesanal puede haber pequeñas variaciones de corte, color y estampado.</li>
             <li>Las piezas por encargo tienen el plazo de producción informado en la página del producto, contado desde la confirmación del pago.</li>
+            <li>Como las piezas se hacen a mano y el inventario es pequeño, si una pieza falta después del pago, te avisamos y tú eliges: esperar una nueva producción (cuando sea posible), cambiarla por otra pieza de valor equivalente o recibir de vuelta todo el monto pagado (Código de Defensa del Consumidor de Brasil, art. 35).</li>
         </ul>
+
+        <h2 class="h5">Pago</h2>
+        <p>
+            Aceptamos @(store.PixDiscountPercent > 0 ? $"PIX (con {pixDiscount} % de descuento)" : "PIX") y tarjeta de crédito, a través de PagBank.
+            @if (installments > 1) { <text>Con tarjeta, en hasta @installments cuotas sin intereses: nunca pagas intereses y el monto cobrado es siempre el del pedido.</text> }
+            else { <text>Con tarjeta, el pago es en una sola cuota.</text> }
+        </p>
 
         <h2 class="h5">Entrega</h2>
         <p>El plazo de envío lo estima el transportista y empieza a contar tras el despacho. El código de seguimiento está disponible en "Mis pedidos".</p>
@@ -33,29 +45,51 @@
         <h2 class="h5">Cambios, devoluciones y cancelación</h2>
         <p>Consulta la <a href="returns-policy">política de cambios y devoluciones</a>, que incluye el derecho de desistimiento de 7 días.</p>
 
+        <h2 class="h5">Atención</h2>
+        <p>
+            Escríbenos
+            @if (!string.IsNullOrEmpty(store.ContactEmail)) { <text>por correo electrónico a <a href="mailto:@store.ContactEmail">@store.ContactEmail</a>,</text> }
+            por WhatsApp o por Instagram <a href="https://www.instagram.com/@store.Instagram/" target="_blank" rel="noopener">@@@store.Instagram</a>.
+            Respondemos en un plazo de hasta 5 días (Decreto 7.962/2013, art. 4, párrafo único).
+        </p>
+
         <h2 class="h5">Cuenta</h2>
         <p>Eres responsable de mantener tu contraseña en secreto. Las cuentas usadas para fraude pueden ser bloqueadas.</p>
 
         <h2 class="h5">Privacidad</h2>
         <p>El uso de tus datos sigue la <a href="privacy-policy">política de privacidad</a>.</p>
+
+        <h2 class="h5">Cambios en estos términos</h2>
+        <p>Podemos actualizar estos términos. La fecha al inicio indica la versión vigente, y cada compra sigue los términos de la fecha en que se hizo.</p>
+
+        <h2 class="h5">Ley aplicable</h2>
+        <p>Estos términos se rigen por la ley brasileña, en especial el Código de Defensa del Consumidor. Cualquier cuestión puede presentarse ante los tribunales de tu domicilio (Código de Defensa del Consumidor, art. 101, I).</p>
     </article>
 }
 else if (language == "en")
 {
     <article class="panel-box" style="max-width: 820px">
         <h1>Terms of use</h1>
-        <p class="small text-secondary">Courtesy translation. In case of doubt, the Portuguese version prevails.</p>
+        <p class="small text-secondary">Courtesy translation. In case of doubt, the Portuguese version prevails. Last updated: November 29, 2026.</p>
 
         <h2 class="h5">About the store</h2>
         <p>This site is operated by @operatorText.</p>
 
         <h2 class="h5">Orders and prices</h2>
         <ul>
-            <li>An order is only confirmed after the payment is approved. Orders not paid within the stated deadline are cancelled automatically.</li>
-            <li>Prices apply at the moment the order is confirmed. The PIX discount applies only to PIX payments.</li>
+            <li>An order is only confirmed after the payment is approved. Orders not paid within the stated deadline are canceled automatically.</li>
+            <li>Prices apply at the moment the order is placed. The PIX discount applies only to PIX payments.</li>
             <li>Photos represent the item, but as this is handmade work there may be small variations in cut, color and print.</li>
             <li>Made-to-order items have the production time shown on the product page, counted from payment confirmation.</li>
+            <li>Since the items are handmade and stock is small, if an item turns out to be unavailable after payment, we will let you know and you choose: wait for it to be made again (when possible), exchange it for another item of equivalent value or get the full amount paid back (Brazil's Consumer Protection Code, Código de Defesa do Consumidor, art. 35).</li>
         </ul>
+
+        <h2 class="h5">Payment</h2>
+        <p>
+            We accept @(store.PixDiscountPercent > 0 ? $"PIX (with a {pixDiscount}% discount)" : "PIX") and credit cards, through PagBank.
+            @if (installments > 1) { <text>By card, in up to @installments interest-free installments: you never pay interest, and the amount charged is always the order total.</text> }
+            else { <text>By card, payment is made in a single installment.</text> }
+        </p>
 
         <h2 class="h5">Delivery</h2>
         <p>The shipping time is estimated by the carrier and starts after dispatch. The tracking code is available in "My orders".</p>
@@ -63,18 +97,32 @@ else if (language == "en")
         <h2 class="h5">Exchanges, returns and cancellation</h2>
         <p>See the <a href="returns-policy">exchanges and returns policy</a>, which includes the 7-day right of withdrawal.</p>
 
+        <h2 class="h5">Customer service</h2>
+        <p>
+            Contact us
+            @if (!string.IsNullOrEmpty(store.ContactEmail)) { <text>by email at <a href="mailto:@store.ContactEmail">@store.ContactEmail</a>,</text> }
+            on WhatsApp or on Instagram <a href="https://www.instagram.com/@store.Instagram/" target="_blank" rel="noopener">@@@store.Instagram</a>.
+            We answer within 5 days (Decree 7,962/2013, art. 4, sole paragraph).
+        </p>
+
         <h2 class="h5">Account</h2>
         <p>You are responsible for keeping your password secret. Accounts used for fraud may be blocked.</p>
 
         <h2 class="h5">Privacy</h2>
         <p>The use of your data follows the <a href="privacy-policy">privacy policy</a>.</p>
+
+        <h2 class="h5">Changes to these terms</h2>
+        <p>We may update these terms. The date at the top shows the version in force, and each purchase follows the terms in force on the date it was made.</p>
+
+        <h2 class="h5">Governing law</h2>
+        <p>These terms are governed by Brazilian law, in particular the Consumer Protection Code (Código de Defesa do Consumidor). Any dispute may be brought before the courts of your place of residence (Consumer Protection Code, art. 101, I).</p>
     </article>
 }
 else
 {
     <article class="panel-box" style="max-width: 820px">
         <h1>Termos de uso</h1>
-        <p class="small text-secondary">Modelo inicial. Revise antes de publicar.</p>
+        <p class="small text-secondary">Última atualização em 29/11/2026.</p>
 
         <h2 class="h5">Sobre a loja</h2>
         <p>
@@ -84,10 +132,18 @@ else
         <h2 class="h5">Pedidos e preços</h2>
         <ul>
             <li>O pedido só é confirmado após a aprovação do pagamento. Pedidos não pagos dentro do prazo informado são cancelados automaticamente.</li>
-            <li>Os preços valem no momento da confirmação do pedido. O desconto no PIX vale apenas para pagamento por PIX.</li>
+            <li>Os preços valem no momento em que o pedido é feito. O desconto no PIX vale apenas para pagamento por PIX.</li>
             <li>As fotos representam a peça, mas por ser trabalho artesanal pode haver pequenas variações de corte, cor e estampa.</li>
             <li>Peças sob encomenda têm prazo de produção informado na página do produto, contado a partir da confirmação do pagamento.</li>
+            <li>Como as peças são feitas à mão e o estoque é pequeno, se uma peça faltar depois do pagamento, avisamos você, e você escolhe: esperar uma nova produção (quando for possível), trocar por outra peça de valor equivalente ou receber de volta todo o valor pago (Código de Defesa do Consumidor, art. 35).</li>
         </ul>
+
+        <h2 class="h5">Pagamento</h2>
+        <p>
+            Aceitamos @(store.PixDiscountPercent > 0 ? $"PIX (com {pixDiscount}% de desconto)" : "PIX") e cartão de crédito, pelo PagBank.
+            @if (installments > 1) { <text>No cartão, em até @installments vezes sem juros: você nunca paga juros, e o valor cobrado é sempre o do pedido.</text> }
+            else { <text>No cartão, o pagamento é à vista.</text> }
+        </p>
 
         <h2 class="h5">Entrega</h2>
         <p>O prazo do frete é estimado pela transportadora e começa a contar após o envio. O código de rastreio fica disponível em "Meus pedidos".</p>
@@ -95,10 +151,24 @@ else
         <h2 class="h5">Trocas, devoluções e cancelamento</h2>
         <p>Veja a <a href="returns-policy">política de trocas e devoluções</a>, que inclui o direito de arrependimento de 7 dias.</p>
 
+        <h2 class="h5">Atendimento</h2>
+        <p>
+            Fale com a gente
+            @if (!string.IsNullOrEmpty(store.ContactEmail)) { <text>pelo e-mail <a href="mailto:@store.ContactEmail">@store.ContactEmail</a>,</text> }
+            pelo WhatsApp ou pelo Instagram <a href="https://www.instagram.com/@store.Instagram/" target="_blank" rel="noopener">@@@store.Instagram</a>.
+            Respondemos em até 5 dias (Decreto 7.962/2013, art. 4º, parágrafo único).
+        </p>
+
         <h2 class="h5">Conta</h2>
         <p>Você é responsável por manter sua senha em sigilo. Contas usadas para fraude podem ser bloqueadas.</p>
 
         <h2 class="h5">Privacidade</h2>
         <p>O uso dos seus dados segue a <a href="privacy-policy">política de privacidade</a>.</p>
+
+        <h2 class="h5">Mudanças nestes termos</h2>
+        <p>Podemos atualizar estes termos. A data no topo mostra a versão em vigor, e cada compra segue os termos da data em que foi feita.</p>
+
+        <h2 class="h5">Lei aplicável e foro</h2>
+        <p>Estes termos seguem a lei brasileira, em especial o Código de Defesa do Consumidor. Qualquer questão pode ser levada ao foro do seu domicílio (Código de Defesa do Consumidor, art. 101, I).</p>
     </article>
 }
