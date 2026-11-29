@@ -41,7 +41,7 @@ else
                     <AddressFields Address="address" OnPostalCodeChanged="ClearShipping" />
                 </section>
 
-                <section class="panel-box mb-3">
+                <section class="panel-box shipping-quote mb-3">
                     <h2 class="h4">@L["2. Shipping"]</h2>
                     @* Prazo de preparo antes do prazo da transportadora: o prazo de entrega mostrado é "após o envio" *@
                     <p class="small text-secondary mb-2">
@@ -60,8 +60,9 @@ else
                     }
                     else
                     {
-                        <fieldset>
-                            <legend class="small text-secondary">@L["Choose how you want to receive your order:"]</legend>
+                        <fieldset data-quote-results>
+                            @* tabindex="-1": recebe o foco por código quando a lista entra no lugar do botão "Calcular frete" *@
+                            <legend class="small text-secondary" tabindex="-1" @ref="shippingLegend">@L["Choose how you want to receive your order:"]</legend>
                             <InputRadioGroup @bind-Value="shippingCode">
                                 @foreach (var o in shippingOptions)
                                 {
@@ -76,6 +77,7 @@ else
                             </InputRadioGroup>
                         </fieldset>
                     }
+                    <ScissorsLayer @ref="scissors" />
                 </section>
 
                 <section class="panel-box">
@@ -163,6 +165,14 @@ else
     private bool processing, ready, acceptedTerms;
     private string customerId = "";
     private string? createdOrderCode;
+    private ScissorsLayer? scissors;
+    // Decisão de produto (AML-0045): as opções de frete aparecem conforme as tesourinhas passam, cerca de
+    // 1 s depois da resposta, e não dá para clicar nelas antes disso. O atraso no checkout é de propósito.
+    private bool pendingReveal, focusShippingOptions;
+    private ElementReference shippingLegend;
+    // Cada cotação ganha um número. Trocar o CEP (ClearShipping) muda o número, e uma cotação que ainda
+    // estava em andamento é descartada ao chegar: senão a lista mostraria o frete do CEP anterior
+    private int shippingQuoteVersion;
 
     private decimal Subtotal => Cart.Current.Items.Sum(i => (products.GetValueOrDefault(i.ProductId)?.Price ?? 0) * i.Quantity);
     private decimal Discount => method == PaymentMethod.Pix
@@ -189,6 +199,21 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        // As opções de frete já estão na tela: as tesourinhas passam e as revelam
+        if (pendingReveal)
+        {
+            pendingReveal = false;
+            if (scissors is not null) await scissors.RevealAsync();
+        }
+
+        // O botão "Calcular frete" saiu da tela com o foco nele, que cairia no topo da página. O foco vai
+        // para a legenda das opções: o leitor de tela lê a pergunta e quem usa teclado segue dali
+        if (focusShippingOptions)
+        {
+            focusShippingOptions = false;
+            await TryFocusShippingOptionsAsync();
+        }
+
         if (!firstRender) return;
         await Cart.LoadAsync();
         products = await ProductService.GetByIdsAsync(Cart.Current.Items.Select(i => i.ProductId));
@@ -221,7 +246,10 @@ else
 
     private void ClearShipping()
     {
+        shippingQuoteVersion++;
         shippingOptions = null;
+        // Limpa a cópia da lista antiga, se uma recotação descartada chegou a tirá-la
+        pendingReveal = true;
         shippingCode = null;
     }
 
@@ -233,23 +261,48 @@ else
             errorMessage = L["Enter a valid postal code to calculate shipping."];
             return;
         }
+        var version = ++shippingQuoteVersion;
         processing = true;
         try
         {
-            shippingOptions = await Orders.QuoteShippingAsync(postalCode, Cart.Current.Items);
+            var quoted = await Orders.QuoteShippingAsync(postalCode, Cart.Current.Items);
+            if (version != shippingQuoteVersion) return; // o CEP mudou durante a cotação
             await LastPostalCode.SaveAsync(postalCode);
+            // Recotação (o preço mudou ao confirmar): guarda uma cópia da lista antiga para as tesourinhas cortarem
+            var wasEmpty = shippingOptions is null;
+            if (!wasEmpty && scissors is not null) await scissors.SnapshotAsync();
+            if (version != shippingQuoteVersion) return;
+            shippingOptions = quoted;
+            pendingReveal = true;
+            focusShippingOptions = wasEmpty;
             // Nada vem marcado: a forma de entrega é escolha da cliente (AML-0039), e o botão de confirmar
             // só libera depois dela. Uma opção pré-marcada passa despercebida e vira reclamação depois.
             shippingCode = null;
         }
         catch (OrderRuleException ex)
         {
-            // O OrderService já registrou a falha do provedor no log; aqui só a mensagem
-            errorMessage = L.Translate(ex);
+            // O OrderService já registrou a falha do provedor no log; aqui só a mensagem.
+            // Falha de uma cotação que já não vale (o CEP mudou) não aparece
+            if (version == shippingQuoteVersion) errorMessage = L.Translate(ex);
         }
         finally
         {
+            // Pode liberar mesmo se a cotação foi descartada: o botão fica desabilitado enquanto processa,
+            // então não existe outra cotação em andamento que dependa deste "processing"
             processing = false;
+        }
+    }
+
+    // Melhor esforço: o foco é ajuda de navegação, e uma falha ao falar com o navegador não pode atrapalhar o checkout
+    private async Task TryFocusShippingOptionsAsync()
+    {
+        try
+        {
+            await shippingLegend.FocusAsync();
+        }
+        catch (Exception ex) when (ex is JSDisconnectedException or JSException)
+        {
+            Logger.LogDebug(ex, "Não foi possível levar o foco para as opções de frete");
         }
     }
 

@@ -4,10 +4,8 @@
 @inject OrderService Orders
 @inject LastPostalCodeService LastPostalCode
 @inject ILogger<ShippingCalculator> Logger
-@inject IJSRuntime JS
-@implements IAsyncDisposable
 
-<div class="panel-box shipping-quote" @ref="box">
+<div class="panel-box shipping-quote">
     <label class="form-label fw-bold" for="cep-frete">@L["Calculate shipping and delivery time"]</label>
     <div class="d-flex gap-2">
         <input id="cep-frete" class="form-control" style="max-width: 160px" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code"
@@ -31,8 +29,7 @@
             </ul>
         }
     </div>
-    @* Camada das tesourinhas: o Blazor sempre a renderiza vazia, e só o js/scissors.js põe elementos nela *@
-    <div class="scissors-layer" data-scissors aria-hidden="true"></div>
+    <ScissorsLayer @ref="scissors" />
 </div>
 
 @code {
@@ -42,13 +39,15 @@
 
     private string? postalCode, isError;
     private IReadOnlyList<ShippingOption>? options;
+    // pendingReveal: chama o RevealAsync depois do próximo render. Toda consulta que termina valendo
+    // (com cotação ou sem) liga essa flag, porque uma consulta velha pode ter deixado a cópia da cotação
+    // antiga na tela (ela tira o snapshot e perde a vez antes de revelar) e só o reveal a remove
     private bool calculating, pendingReveal;
     // Cada consulta ganha um número, e só a mais recente pode mexer na tela: se a cliente cotar o CEP A e logo
     // depois o B, e a resposta de A chegar por último, ela é descartada (senão a tela mostraria o preço de A com B no campo)
     private int quoteVersion;
     private string? calculatingPostalCode;
-    private ElementReference box;
-    private IJSObjectReference? scissorsModule;
+    private ScissorsLayer? scissors;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -56,7 +55,7 @@
         if (pendingReveal)
         {
             pendingReveal = false;
-            await RunScissorsAsync("reveal");
+            if (scissors is not null) await scissors.RevealAsync();
         }
 
         if (!firstRender) return;
@@ -67,9 +66,6 @@
             postalCode = $"{last[..5]}-{last[5..]}";
             StateHasChanged();
         }
-
-        // Baixa o módulo do efeito enquanto a cliente digita, para a primeira cotação não esperar por ele
-        await LoadScissorsAsync();
     }
 
     // O campo atualiza a cada tecla (oninput): com o padrão (onchange), o valor só chega quando o campo perde o foco,
@@ -93,6 +89,7 @@
             // Uma consulta em andamento deixa de valer (o número mudou), então o "calculando" acaba aqui
             calculating = false;
             options = null;
+            pendingReveal = true; // limpa a cópia da cotação antiga, se uma consulta velha deixou alguma
             if (normalized is null) isError = L["Enter a valid postal code."];
             return;
         }
@@ -113,6 +110,7 @@
             // Falha do provedor de frete (já registrada no log pelo OrderService)
             if (IsStale()) return;
             options = null;
+            pendingReveal = true;
             isError = L.Translate(ex);
             return;
         }
@@ -121,6 +119,7 @@
             Logger.LogWarning(ex, "Falha ao simular frete");
             if (IsStale()) return;
             options = null;
+            pendingReveal = true;
             isError = L["Could not calculate right now. Try again."];
             return;
         }
@@ -133,45 +132,12 @@
 
         // Guarda uma cópia da cotação antiga antes de a tela trocar (sem render no meio: o Blazor
         // só renderiza de novo quando este método terminar). Sem cotação antiga, não há o que copiar.
-        if (options is not null)
+        if (options is not null && scissors is not null)
         {
-            await RunScissorsAsync("snapshot");
+            await scissors.SnapshotAsync();
             if (IsStale()) return;
         }
         options = quoted;
         pendingReveal = true;
-    }
-
-    // O efeito é só enfeite: se o JS falhar, a cotação aparece normalmente, sem tesouras
-    private Task LoadScissorsAsync() => RunScissorsAsync(function: null);
-
-    private async Task RunScissorsAsync(string? function)
-    {
-        try
-        {
-            scissorsModule ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/scissors.js");
-            if (function is not null) await scissorsModule.InvokeVoidAsync(function, box);
-        }
-        catch (JSException ex)
-        {
-            Logger.LogDebug(ex, "Efeito das tesourinhas falhou ({Function})", function ?? "import");
-        }
-        catch (JSDisconnectedException)
-        {
-            // A cliente saiu da página no meio do cálculo
-        }
-    }
-
-    public async ValueTask DisposeAsync()
-    {
-        if (scissorsModule is null) return;
-        try
-        {
-            await scissorsModule.DisposeAsync();
-        }
-        catch (JSDisconnectedException)
-        {
-            // O navegador já fechou a conexão; não há o que liberar do lado dele
-        }
     }
 }
