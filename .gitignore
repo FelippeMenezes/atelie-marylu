@@ -24,3 +24,5 @@ docs/GUIA-DO-PROJETO.md
 # Produção: variáveis e backups ficam só no servidor
 .env.producao
 backups/
+segredos/
+*.pfx

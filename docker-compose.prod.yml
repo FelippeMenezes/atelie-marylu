@@ -76,8 +76,20 @@ services:
       MelhorEnvio__OriginPostalCode: ${MELHORENVIO_ORIGIN_POSTAL_CODE:-}
       MelhorEnvio__ContactEmail: ${MELHORENVIO_CONTACT_EMAIL:-}
       MelhorEnvio__Services: ${MELHORENVIO_SERVICES:-}
+      # Certificado que protege as chaves de login gravadas no banco (AML-0051). Obrigatório: sem ele, o compose para
+      # antes de trocar o container. O arquivo precisa pertencer ao uid 1654 (o USER da Dockerfile), ou a loja não o lê.
+      DataProtection__CertificatePath: /app/segredos/dataprotection.pfx
+      DataProtection__CertificatePassword: ${DATAPROTECTION_CERT_SENHA:?Defina DATAPROTECTION_CERT_SENHA no .env.producao (AML-0051)}
     volumes:
       - fotos:/app/wwwroot/uploads
+      # Sintaxe longa de propósito: na curta, um .pfx que ainda não está no servidor vira um DIRETÓRIO de root com esse
+      # nome, e a cópia do arquivo falha depois. Com create_host_path: false, o Docker só recusa, e nada fica sujo.
+      - type: bind
+        source: ${DATAPROTECTION_CERT_ARQUIVO:?Defina DATAPROTECTION_CERT_ARQUIVO no .env.producao (AML-0051)}
+        target: /app/segredos/dataprotection.pfx
+        read_only: true
+        bind:
+          create_host_path: false
     depends_on:
       postgres:
         condition: service_healthy

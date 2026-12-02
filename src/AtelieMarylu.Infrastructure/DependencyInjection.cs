@@ -4,6 +4,7 @@ using AtelieMarylu.Domain.Email;
 using AtelieMarylu.Domain.Text;
 using AtelieMarylu.Infrastructure.Data;
 using AtelieMarylu.Infrastructure.Integrations;
+using AtelieMarylu.Infrastructure.Security;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -27,9 +28,7 @@ public static class DependencyInjection
         services.AddDbContextFactory<ApplicationDbContext>(options =>
             options.UseNpgsql(connectionString), ServiceLifetime.Scoped);
 
-        services.AddDataProtection()
-            .SetApplicationName("AtelieMarylu")
-            .PersistKeysToDbContext<ApplicationDbContext>();
+        AddDataProtection(services, configuration, environment);
 
         services.Configure<TurnstileOptions>(configuration.GetSection(TurnstileOptions.SectionName));
 
@@ -115,6 +114,35 @@ public static class DependencyInjection
         }
 
         return services;
+    }
+
+    // Chaves do Data Protection (cookie de login, links de senha) no banco, protegidas por certificado (AML-0051).
+    // Com o certificado, o segredo de cada chave é gravado cifrado com a chave pública dele: um dump do banco, sozinho,
+    // não serve para forjar login. Sem o .pfx, a loja não abre as chaves: todo mundo sai da conta, os links de senha e
+    // de troca de e-mail deixam de valer e o carrinho e o último CEP (ProtectedLocalStorage, no navegador) começam
+    // vazios. Nenhum dado do banco se perde: nada gravado nele usa IDataProtector (conferido em 02/12/2026; ao criar
+    // algo que use, rever isto).
+    private static void AddDataProtection(IServiceCollection services, IConfiguration configuration, IHostEnvironment environment)
+    {
+        var section = configuration.GetSection(KeyProtectionOptions.SectionName);
+        var certificate = KeyProtectionCertificate.Load(section.Get<KeyProtectionOptions>() ?? new(), out var certificateError);
+
+        services.AddOptions<KeyProtectionOptions>()
+            .Bind(section)
+            // Em Development é opcional: o banco local não tem dado de cliente
+            .Validate(o => o.IsConfigured || environment.IsDevelopment(),
+                "DataProtection:CertificatePath é obrigatório fora de Development: sem ele, as chaves de login ficam abertas no banco " +
+                "(no servidor: DATAPROTECTION_CERT_ARQUIVO e DATAPROTECTION_CERT_SENHA).")
+            .Validate(_ => certificateError is null, certificateError ?? "")
+            .ValidateOnStart();
+
+        var dataProtection = services.AddDataProtection()
+            .SetApplicationName("AtelieMarylu")
+            .PersistKeysToDbContext<ApplicationDbContext>();
+
+        // Também registra o certificado para abrir as chaves já protegidas (no Linux não há repositório de certificados)
+        if (certificate is not null)
+            dataProtection.ProtectKeysWithCertificate(certificate);
     }
 
     // Frete: a retirada no ateliê sempre existe; as transportadoras vêm do Melhor Envio quando há token.
