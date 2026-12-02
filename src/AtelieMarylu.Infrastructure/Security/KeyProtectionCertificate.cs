@@ -75,14 +75,26 @@ public static class KeyProtectionCertificate
             CryptographicOperations.ZeroMemory(pfx);
         }
 
-        if (Problem(certificate) is { } problem)
+        // Daqui em diante, o certificado só sai vivo pelo caminho de sucesso: qualquer outro (recusa ou exceção) o
+        // descarta no finally. A exceção vem de uma chave corrompida dentro do .pfx (GetRSAPublicKey) e vira erro de
+        // configuração, como as outras: escapando, a loja cairia antes da conferência, com um erro cru no log
+        var accepted = false;
+        try
         {
-            certificate.Dispose();
-            error = problem;
+            error = Problem(certificate);
+            accepted = error is null;
+            return accepted ? certificate : null;
+        }
+        catch (CryptographicException)
+        {
+            error = "A chave dentro do certificado do Data Protection está corrompida. Gere o .pfx de novo pela seção 4.21 do manual (DATAPROTECTION_CERT_ARQUIVO).";
             return null;
         }
-
-        return certificate;
+        finally
+        {
+            if (!accepted)
+                certificate.Dispose();
+        }
     }
 
     // Os motivos para recusar um .pfx que abriu. A validade (NotAfter) NÃO é conferida, de propósito: o Data Protection
