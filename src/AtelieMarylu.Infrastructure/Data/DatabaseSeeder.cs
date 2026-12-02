@@ -1,10 +1,12 @@
 using AtelieMarylu.Domain.Catalog;
 using AtelieMarylu.Domain.Security;
+using AtelieMarylu.Infrastructure.Security;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace AtelieMarylu.Infrastructure.Data;
 
@@ -24,6 +26,12 @@ public static class DatabaseSeeder
         // Serve para um único servidor; o EF trava a tabela de histórico, então duas instâncias não aplicam juntas.
         if (isDevelopment || configuration.GetValue<bool>("Database:ApplyMigrations"))
             await db.Database.MigrateAsync();
+
+        // Chaves de login de antes do certificado (AML-0051): só com o certificado configurado, e antes de qualquer uso
+        var keyProtection = provider.GetRequiredService<IOptions<KeyProtectionOptions>>().Value;
+        var removedKeys = await OpenDataProtectionKeys.DeleteAsync(db, keyProtection);
+        if (removedKeys > 0)
+            logger.LogWarning("{Quantidade} chave(s) de login sem proteção apagada(s) (AML-0051): quem estava conectado precisa entrar de novo.", removedKeys);
 
         var roleManager = provider.GetRequiredService<RoleManager<IdentityRole>>();
         var existing = await roleManager.Roles.Select(role => role.Name).ToListAsync();

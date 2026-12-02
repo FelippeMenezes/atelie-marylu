@@ -27,8 +27,11 @@ COPY --from=build /app .
 
 # Pasta das fotos dos produtos (vira volume no compose). Criada aqui para pertencer ao usuário "app",
 # que não é root: se alguém explorar uma falha na aplicação, não ganha controle do container.
-RUN mkdir -p /app/wwwroot/uploads && chown -R $APP_UID /app/wwwroot/uploads
-USER $APP_UID
+# O uid 1654 fica escrito aqui (e não a variável APP_UID da imagem) porque o servidor depende dele: o certificado do
+# Data Protection pertence a esse uid (AML-0051). Mudar exige mudar também o KeyProtectionCertificate.ContainerUserId
+# e o dono dos arquivos no servidor; o DeploySafetyTests confere.
+RUN mkdir -p /app/wwwroot/uploads && chown -R 1654 /app/wwwroot/uploads
+USER 1654
 
 ENV ASPNETCORE_ENVIRONMENT=Production \
     ASPNETCORE_HTTP_PORTS=8080 \

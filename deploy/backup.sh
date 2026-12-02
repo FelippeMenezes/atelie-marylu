@@ -6,6 +6,9 @@
 # Guarda os últimos 14 dias em ./backups. Se a variável RCLONE_DESTINO estiver definida
 # (ex.: "nuvem:atelie-backups"), copia também para fora do servidor com o rclone:
 # backup que fica só na mesma máquina não protege contra perder a máquina.
+#
+# Nunca inclua a pasta segredos/ (o certificado do Data Protection, AML-0051): o certificado só protege as chaves
+# de login de um dump que sai SEM ele. O .pfx tem a cópia própria, no gerenciador de senhas.
 set -euo pipefail
 umask 077   # arquivos de backup legíveis só pelo dono (têm dados pessoais de clientes)
 

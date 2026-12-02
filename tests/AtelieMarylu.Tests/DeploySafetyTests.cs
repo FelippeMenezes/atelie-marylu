@@ -1,3 +1,5 @@
+using AtelieMarylu.Infrastructure.Security;
+
 namespace AtelieMarylu.Tests;
 
 // Proteções do deploy que estão em arquivos que nenhum build confere (AML-0048). Desfazer qualquer uma não quebra
@@ -21,6 +23,36 @@ public class DeploySafetyTests
         var compose = File.ReadAllText(RepositoryPaths.FromRoot("docker-compose.prod.yml"));
 
         Assert.Contains("PagBank__Token: ${PAGBANK_TOKEN:?", compose);
+    }
+
+    // Sem o certificado, as chaves de login ficariam abertas no banco (AML-0051): o compose barra antes da troca.
+    // O caminho dentro do container precisa ser o mesmo que a aplicação procura
+    [Fact]
+    public void Compose_refuses_to_deploy_without_the_key_protection_certificate()
+    {
+        var compose = File.ReadAllText(RepositoryPaths.FromRoot("docker-compose.prod.yml"));
+
+        Assert.Contains("DataProtection__CertificatePassword: ${DATAPROTECTION_CERT_SENHA:?", compose);
+        Assert.Contains("source: ${DATAPROTECTION_CERT_ARQUIVO:?", compose);
+        Assert.Contains("DataProtection__CertificatePath: /app/segredos/dataprotection.pfx", compose);
+        Assert.Contains("target: /app/segredos/dataprotection.pfx", compose);
+        // Na sintaxe curta, um .pfx ausente vira um diretório de root no servidor, e a cópia do arquivo falha depois
+        Assert.Contains("create_host_path: false", compose);
+    }
+
+    // O .pfx do servidor pertence ao uid da loja (AML-0051). Se a Dockerfile mudar o usuário sem mudar o resto, o
+    // primeiro deploy para no --check-config; aqui, para no CI. O número fica escrito, e não $APP_UID da imagem
+    [Fact]
+    public void Container_user_matches_the_owner_the_certificate_needs()
+    {
+        var dockerfile = File.ReadAllText(RepositoryPaths.FromRoot("Dockerfile"));
+        var uid = KeyProtectionCertificate.ContainerUserId;
+
+        Assert.Contains($"\nUSER {uid}\n", dockerfile.ReplaceLineEndings("\n"));
+        Assert.Contains($"chown -R {uid} /app/wwwroot/uploads", dockerfile);
+        Assert.DoesNotContain("$APP_UID", dockerfile);
+        Assert.Contains($"chown {uid}:{uid}", File.ReadAllText(RepositoryPaths.FromRoot(".env.producao.example")));
+        Assert.Contains($"uid {uid}", File.ReadAllText(RepositoryPaths.FromRoot("docker-compose.prod.yml")));
     }
 
     // O deploy/publicar.sh só troca a loja depois de "Configuração OK.". Sem o set -e, um --check-config com erro
