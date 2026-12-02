@@ -16,19 +16,28 @@ permissions:
 jobs:
   analisar:
     runs-on: ubuntu-latest
+    # Sem limite, uma análise travada prende o runner por até 6 horas
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
+      # Não apague este passo: mesmo sem compilar, o CodeQL usa o SDK para restaurar
+      # os pacotes NuGet e para rodar o gerador do Razor, que vem do SDK. Sem ele,
+      # os .razor (telas, checkout, login, painel) ficariam fora da análise.
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
 
+      # build-mode none: o CodeQL lê só o código-fonte do repositório, sem compilar.
+      # Com o build, ele analisava também o código gerado pelo compilador
+      # (obj/.../RegexGenerator.g.cs, do [GeneratedRegex]), e esses alertas voltavam
+      # como novos a cada regex novo, escondendo os alertas reais (AML-0052).
+      # Na análise com build, o paths-ignore não resolveria: o GitHub o ignora para C#.
+      # Sem build, ele nem é preciso, porque o obj/ não está no repositório.
       - uses: github/codeql-action/init@v4
         with:
           languages: csharp
+          build-mode: none
           queries: security-and-quality
-
-      - name: Build
-        run: dotnet build -c Release
 
       - uses: github/codeql-action/analyze@v4
